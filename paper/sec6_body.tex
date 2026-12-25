@@ -1,0 +1,587 @@
+
+\section{Full scaling limits and universal critical exponents}
+\label{sec:exponents}
+
+In this section we complete the proofs of Theorem~\ref{thm:B}(2) and Theorem~\ref{thm:C}.
+Subsection~\ref{subsec:sle-cle} upgrades Cardy's formula in the linear charts $M_\mu(z) = z + \mu\bar{z}$ to convergence of exploration interfaces to chordal $\mathrm{SLE}_6$, cluster boundaries to $\mathrm{CLE}_6$, and quad-crossing laws to the unique Schramm--Smirnov continuum limit.
+Subsection~\ref{subsec:critical-exponents} uses compactness of $\mathcal{K}_T$ and Euclidean quasi-multiplicativity to upgrade subsequential $\mathrm{CLE}_6$ convergence to \emph{full-sequence} universal critical bulk and half-plane arm exponents and critical cluster exponents ($\eta = 5/24$, $\delta = 91/5$, $d_f = 91/48$) for every periodic planar triangulation.
+Subsection~\ref{subsec:near-critical} proves the near-critical Continuity Bootstrap up to the intrinsic scale $L^*(p) = |p - 1/2|^{-4/3 + o(1)}$ with zero symmetry assumptions---yielding near-critical RSW and arm stability, exact two-sided $\nu = 4/3$ for the two-color first-drop scale $L_{\mathrm{drop}}(p; \tau)$, and exact one-sided bounds on $\xi_u(p), \theta(p), \chi(p)$---and deduces full two-sided $\nu = 4/3, \beta = 5/36, \gamma = 43/18$ whenever $T$ has dihedral $D_4$ or $D_6$ point-group symmetry.
+
+\subsection{Chordal $\mathrm{SLE}_6$, Schramm--Smirnov limit, and $\mathrm{CLE}_6$}
+\label{subsec:sle-cle}
+
+Let $\mathcal{K}_T \subset \mathbb{D}$ and $\{\mu_\varepsilon\}_{\varepsilon > 0} \subset \mathcal{K}_T$ be the compact disk and canonical linear-chart parameters from Theorem~\ref{thm:canonical-disk} and Proposition~\ref{prop:slow-variation-and-Cm}.
+Set
+\begin{equation}
+\label{eq:KT-bilip}
+K_T := \sup_{\mu \in \mathcal{K}_T} \frac{1 + |\mu|}{1 - |\mu|} \in [1, \infty),
+\end{equation}
+so that for every $\mu \in \mathcal{K}_T$ and all $z, w \in \mathbb{C}$,
+\[
+\frac{1}{K_T}|z - w| \le (1 - |\mu|)|z - w| \le |M_\mu(z) - M_\mu(w)| \le (1 + |\mu|)|z - w| \le 2|z - w|.
+\]
+In particular, every $M_\mu$ ($\mu \in \mathcal{K}_T$) is orientation-preserving and uniformly bi-Lipschitz with constants depending only on $T$.
+
+\begin{theorem}[Full scaling limits along convergent chart subsequences; Theorem~\ref{thm:B}(2) and Theorem~\ref{thm:C}(1)]
+\label{thm:full-scaling-limits}
+Let $T$ be a periodic planar triangulation at $p = 1/2$, and let $\varepsilon_k \downarrow 0$ be any sequence such that $\mu_{\varepsilon_k} \to \mu^* \in \mathcal{K}_T$.
+Write $\widetilde{T}_k := M_{\mu_{\varepsilon_k}}(T_{\varepsilon_k})$.
+Then as $k \to \infty$:
+\begin{enumerate}
+\item For every bounded Jordan domain $D \subset \mathbb{C}$ with two distinct boundary prime ends $a, b \in \partial D$, the critical percolation exploration interface of $\widetilde{T}_k$ in $(D; a, b)$ converges in distribution (in the supremum metric on curves modulo orientation-preserving reparameterization) to the trace of chordal $\mathrm{SLE}_6$ in $(D; a, b)$.
+\item The collection of all cluster-boundary loops of $\widetilde{T}_k$ converges in distribution (in the Camia--Newman metric on collections of continuum nonsimple loops) to the unique Continuum Nonsimple Loop process $\mathrm{CLE}_6$.
+\item The quad-crossing distribution of $\widetilde{T}_k$ on the Schramm--Smirnov compact space $\mathcal{H}_{\mathbb{C}}$ converges weakly to the unique Schramm--Smirnov continuum percolation limit (a conformally invariant two-dimensional black noise).
+\end{enumerate}
+In particular, when $T$ is invariant under a rotation of order $m \ge 3$ (Proposition~\ref{prop:slow-variation-and-Cm}(2)), or when $c_T = 0$ (Corollary~\ref{cor:cT-zero}), all three convergences hold along the \emph{full} sequence $\varepsilon \downarrow 0$ in the single linear chart $z$ (resp.\ $z_0$).
+\end{theorem}
+
+\begin{proof}
+We verify that the sequence of critical site percolation models on the straight-edge planar triangulations $\widetilde{T}_k$ satisfies all hypotheses of Camia--Newman~\cite{CamiaNewman2007, CamiaNewman2006} and Schramm--Smirnov~\cite{SchrammSmirnov2011}.
+
+\emph{1. Trivalent dual, exact domain Markov property, and spatial independence.}
+Because $T$ is a simple planar triangulation, its dual $\Gamma_k$ in $\widetilde{T}_k$---realized via the barycentric dual embedding (whose two-segment dual edges $z_t - m_e - z_{t'}$ remain simple and star-shaped even when $T$ has obtuse triangles)---is a trivalent planar graph whose faces $\widetilde{P}_v = M_{\mu_{\varepsilon_k}}(P_v)$ correspond bijectively to the primal vertices of $\widetilde{T}_k$.
+Since $\operatorname{diam}(P_v) \le \frac{4}{3} d_{\max}\varepsilon_k$ in $T_{\varepsilon_k}$ and $|M_{\mu_{\varepsilon_k}}(z) - M_{\mu_{\varepsilon_k}}(w)| \le 2|z - w|$, every dual face $\widetilde{P}_v$ has diameter at most $\frac{8}{3} d_{\max}\varepsilon_k < 4 d_{\max}\varepsilon_k$.
+Vertices of $\widetilde{T}_k$ carry independent fair $\{B, W\}$-colors.
+Hence any two regions $U_1, U_2 \subset \mathbb{C}$ separated by Euclidean distance greater than $4 d_{\max} \varepsilon_k$ meet disjoint sets of dual faces (and hence depend on disjoint sets of primal vertices), giving exact spatial independence.
+Likewise, for any bounded Jordan domain $(D; a, b)$ approximated by primal boundary arcs of $\widetilde{T}_k$ colored black on the clockwise arc $ab$ and white on the counterclockwise arc $ba$, the discrete exploration path $\gamma_k$ along occupied dual edges reveals at each step the color of the single unrevealed vertex of the triangle directly ahead of its tip.
+Conditioned on $\gamma_k$ up to any stopping time $\tau$, the unrevealed vertices in the complementary slit domain retain independent fair colors and the boundary of the explored hull carries black on one side and white on the other, yielding the exact domain Markov property.
+
+\emph{2. Uniform Euclidean RSW and arm bounds ($\alpha_1, \alpha_4, \alpha_6$).}
+Because the linear maps $M_{\mu_{\varepsilon_k}}$ have uniformly bounded distortion $K_T$, every Euclidean annulus or rotated rectangle in $M_{\mu_{\varepsilon_k}}$-coordinates is sandwiched between Euclidean annuli or rectangles in the base coordinates of $T_{\varepsilon_k}$ with uniformly comparable radii and aspect ratios.
+Thus Theorem~\ref{thm:all-scales-rsw}, Proposition~\ref{prop:inf-vol-bessel}(1), Proposition~\ref{prop:five-arm}, and Proposition~\ref{prop:four-arm} transfer directly to $\widetilde{T}_k$: uniformly in $k$ and all $4 d_{\max} \varepsilon_k \le r < R$,
+\begin{align*}
+\alpha_1^{\widetilde{T}_k}(r, R) &\le C_T (r/R)^{c_1}, &
+\alpha_4^{\widetilde{T}_k}(r, R) &\le C_T (r/R)^{1 + c_4}, &
+\alpha_5^{\widetilde{T}_k}(r, R) &\le C_T (r/R)^2,
+\end{align*}
+together with all-scales Euclidean RSW in every orientation and aspect ratio.
+Furthermore, the alternating $6$-arm event $\sigma_6 = (B, W, B, W, B, W)$ across an annulus implies the disjoint occurrence $A_{5, \sigma_5} \mathbin{\square} A_{1, W}$ (omitting one white arm leaves $(B, B, W, B, W) = \sigma_5$ disjoint from that white arm), so Reimer's inequality (Theorem~\ref{thm:reimer}) gives the uniform alternating $6$-arm bound
+\begin{equation}
+\label{eq:six-arm-bound}
+\alpha_{6, \sigma_6}^{\widetilde{T}_k}(r, R) \le C'_T (r/R)^{2 + c_1}.
+\end{equation}
+More generally, omitting one black arm from $(B, B, W, B, B, W)$ likewise leaves $\sigma_5 = (B, B, W, B, W)$ disjoint from $A_{1, B}$, and arm separation (Proposition~\ref{prop:arm-sep-qm}(1)) together with color-switching in a rectangle (Lemma~\ref{lem:ordered-colors}, cf.~\cite[Proposition~19]{Nolin2008}) extends~\eqref{eq:six-arm-bound} to every polychromatic $6$-arm sequence $\sigma \in \{B, W\}^6 \setminus \{B^6, W^6\}$.
+Meanwhile, Proposition~\ref{prop:five-arm}(2) directly supplies the uniform half-plane $3$-arm bound $\alpha_{3, BWB}^{+, \widetilde{T}_k}(r, R), \alpha_{3, WBW}^{+, \widetilde{T}_k}(r, R) \le C'_T (r/R)^2$ in every half-plane orientation.
+In particular, $\widetilde{T}_k$ satisfies \cite[Assumptions~1.1]{SchrammSmirnov2011} (with $\Delta_1(r, R) = C_T (r/R)^{c_1}$ and $\Delta_4(r, R) = C_T (r/R)^{c_4}$), as well as the RSW, bulk polychromatic $6$-arm, and boundary $3$-arm tightness hypotheses of Camia--Newman~\cite{CamiaNewman2007, CamiaNewman2006}.
+
+\emph{3. Convergence to Cardy's formula and deduction of (1)--(3).}
+By Proposition~\ref{prop:slow-variation-and-Cm}(1), the crossing probabilities of $\widetilde{T}_k$ converge on every bounded Jordan quad to Cardy's formula $F_{\mathrm{Cardy}}$.
+\begin{itemize}
+\item \emph{Chordal $\mathrm{SLE}_6$:} With the exact domain Markov property, uniform RSW, the polychromatic $6$-arm bound~\eqref{eq:six-arm-bound}, and Cardy's formula on bounded Jordan domains, the proof of Camia--Newman~\cite[Theorem~5]{CamiaNewman2007} (which uses only these inputs on a trivalent dual tiling, with no rotational or reflection symmetry of the lattice) yields convergence in distribution of the exploration interface $\gamma_k$ to chordal $\mathrm{SLE}_6$ in $(D; a, b)$.
+\item \emph{Full loop process ($\mathrm{CLE}_6$):} Given convergence of exploration paths to chordal $\mathrm{SLE}_6$, uniform RSW, spatial independence, and the polychromatic $6$-arm bound~\eqref{eq:six-arm-bound}, Camia--Newman~\cite[Theorems~1--3 and~5]{CamiaNewman2006} yields convergence in distribution of the full collection of cluster boundaries of $\widetilde{T}_k$ to the unique Continuum Nonsimple Loop process $\mathrm{CLE}_6$.
+(In particular, in~\cite[Lemma~6.5]{CamiaNewman2006}, even when a boundary vertex $\xi_i$ of $\widetilde{T}_k$ has degree $\ge 7$, two macroscopic daughter subdomains sharing $\xi_i$ still force $6$ polychromatic arms across $B(\xi_i, \varepsilon_0/2) \setminus B(\xi_i, 4 d_{\max}\varepsilon_k)$---or the half-plane $3$-arm event if $\xi_i$ lies within $\varepsilon_0/2$ of the outer boundary $\partial D_0^\delta$---which is excluded by the polychromatic $6$-arm and boundary $3$-arm bounds above.)
+\item \emph{Schramm--Smirnov quad-crossing limit:} Because $\widetilde{T}_k$ satisfies \cite[Assumptions~1.1]{SchrammSmirnov2011}, \cite[Theorem~1.13, Corollaries~1.15--1.16, Theorem~1.19, and Corollary~1.20]{SchrammSmirnov2011} give precompactness and factorization (black noise structure) on $\mathcal{H}_{\mathbb{C}}$.
+By \cite[Remark~1.18]{SchrammSmirnov2011} (and the reconstruction of quad crossings from the full loop process in~\cite{CamiaNewman2006, GPS2010}), every subsequential limit on $\mathcal{H}_{\mathbb{C}}$ is uniquely determined by the limiting $\mathrm{CLE}_6$ law, giving weak convergence to the unique Schramm--Smirnov continuum percolation limit.
+\end{itemize}
+When $T$ has rotational symmetry of order $m \ge 3$ or $c_T = 0$, the limit point $\mu^*$ is unique ($\mu^* = 0$ in $z$ or $z_0$ respectively), so precompactness upgrades subsequential convergence to the full sequence $\varepsilon \downarrow 0$.
+\end{proof}
+
+\subsection{Full-sequence universal critical arm and cluster exponents}
+\label{subsec:critical-exponents}
+
+We now show that compactness of $\mathcal{K}_T$, subsequential $\mathrm{SLE}_6$/$\mathrm{CLE}_6$ convergence (Theorem~\ref{thm:full-scaling-limits}), and Euclidean quasi-multiplicativity (Proposition~\ref{prop:arm-sep-qm}) yield the \emph{full} limits $R \to \infty$ (with no subsequence and no symmetry assumptions) for all critical bulk and half-plane arm exponents and all purely critical cluster exponents on $T$ in the original Euclidean coordinates.
+
+For the upper half-plane $\mathbb{H} := \{z \in \mathbb{C} : \operatorname{Im} z > 0\}$ and any $x \in \mathbb{R}$, $0 < r < R$, let $A^+_{j, \sigma^+}(x; r, R)$ denote the half-plane arm event that there exist $j$ vertex-disjoint primal paths in $T \cap \mathbb{H}$ crossing the half-annulus $A^+(x; r, R) := (B(x, R) \setminus B(x, r)) \cap \mathbb{H}$ in counterclockwise order with color sequence $\sigma^+ \in \{B, W\}^j$, and set $\alpha^+_{j, \sigma^+}(r, R) := \sup_{x \in \mathbb{R}} \mathbb{P}(A^+_{j, \sigma^+}(x; r, R))$.
+Define the exact $\mathrm{SLE}_6$ / triangular-lattice arm exponents (Smirnov--Werner~\cite{SmirnovWerner2001}, Lawler--Schramm--Werner~\cite{LSW2002}):
+\[
+\xi_{\mathrm{arm}}(\sigma) := \begin{cases}
+5/48 & \text{if } j = 1,\\
+(j^2 - 1)/12 & \text{if } j \ge 2 \text{ and } \sigma \text{ is polychromatic},
+\end{cases}
+\qquad
+\xi^+_{\mathrm{arm}}(j) := \frac{j(j + 1)}{6} \quad (j \ge 1, \text{ any } \sigma^+ \in \{B, W\}^j).
+\]
+
+\begin{theorem}[Full-sequence bulk and half-plane critical arm exponents]
+\label{thm:full-arm-exponents}
+Let $T$ be an arbitrary periodic planar triangulation at $p = 1/2$.
+For every $j \ge 1$, every bulk arm sequence $\sigma \in \{B, W\}^j$ (polychromatic if $j \ge 2$), and every half-plane arm sequence $\sigma^+ \in \{B, W\}^j$, with $r_0 = r_0(j, T)$ as in Proposition~\ref{prop:arm-sep-qm},
+\begin{equation}
+\label{eq:full-arm-exponents}
+\lim_{R \to \infty} \frac{\log \alpha_{j, \sigma}(r_0, R)}{\log R} = -\xi_{\mathrm{arm}}(\sigma),
+\qquad
+\lim_{R \to \infty} \frac{\log \alpha^+_{j, \sigma^+}(r_0, R)}{\log R} = -\xi^+_{\mathrm{arm}}(j).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We give the proof for bulk arms first, and then note the one-line adaptation for half-plane arms.
+
+\emph{Step 1: Color-switching reduction and uniform fixed-ratio shell bounds via compactness of $\mathcal{K}_T$.}
+Let $K_T \in [1, \infty)$ be as in~\eqref{eq:KT-bilip}, and let $c_1, C_1$ be the quasi-multiplicativity constants of Proposition~\ref{prop:arm-sep-qm}(3) for $(j, \sigma)$ at $p = 1/2$.
+First, when $j \ge 2$ and $\sigma \in \{B, W\}^j$ is any polychromatic sequence, after a cyclic shift we may assume $\sigma_1 = W$ and $\sigma_2 = B$.
+Fixing well-separated landing arcs $I = (I_1, \dots, I_j)$ on $\partial B(x, R)$ and $I'$ on $\partial B(x, r)$ and exploring the closest white and black arms landing on $I_1$ and $I_2$ (via the exploration interface started between $I_1$ and $I_2$ on $\partial B(x, R)$ up to hitting $\partial B(x, r)$), the unrevealed complement in $A(x; r, R)$ is a topological rectangle with i.i.d.\ fair site colors in which the remaining $j - 2$ arms have color sequence $(\sigma_3, \dots, \sigma_j)$.
+By Lemma~\ref{lem:ordered-colors} (exact rectangle color-switching at $p = 1/2$, requiring no symmetry) and arm separation (Proposition~\ref{prop:arm-sep-qm}(1)), we have $\mathbb{P}_T(A_{j, \sigma}(x; r, R)) \asymp_{j, T} \mathbb{P}_T(A_{j, \sigma_0}(x; r, R))$ uniformly in $x \in \mathbb{C}$ and $r_0(j, T) \le r \le R/2$ (cf.~\cite[Proposition~19]{Nolin2008}), where $\sigma_0 := (W, B, W, B, \dots) \in \{B, W\}^j$ is the alternating sequence starting with $(W, B)$.
+It therefore suffices to prove the bulk limit in~\eqref{eq:full-arm-exponents} for $j = 1$ ($\sigma = (B)$) and for $j \ge 2$ with $\sigma = \sigma_0$.
+
+Fix $\epsilon > 0$.
+On fixed Euclidean annuli $A(r, R) := B(0, R) \setminus B(0, r)$ ($0 < r < R$):
+\begin{itemize}
+\item For $j = 1$, let $N_k(r, R)$ be the number of macroscopic cluster-boundary loops in $\widetilde{T}_k$ separating $\partial B(0, r)$ from $\partial B(0, R)$ (so $\{N_k(r, R) = 0\} = A_{1, B}(0; r, R) \cup A_{1, W}(0; r, R)$). By exact color symmetry at $p = 1/2$, $\frac{1}{2}\mathbb{P}_{\widetilde{T}_k}(N_k(r, R) = 0) \le \mathbb{P}_{\widetilde{T}_k}(A_{1, B}(0; r, R)) \le \mathbb{P}_{\widetilde{T}_k}(N_k(r, R) = 0)$. By Theorem~\ref{thm:full-scaling-limits}(2) and Lawler--Schramm--Werner~\cite{LSW2002}, the continuum loop-avoidance probability $p_1^{\mathrm{CLE}_6}(r, R) := \mathbb{P}_{\mathrm{CLE}_6}(N(r, R) = 0)$ satisfies $p_1^{\mathrm{CLE}_6}(r, R) = (R/r)^{-5/48 + o(1)}$ as $R/r \to \infty$, and along any convergent chart sequence $\widetilde{T}_k = M_{\mu_{\varepsilon_k}}(T_{\varepsilon_k})$ ($\mu_{\varepsilon_k} \to \mu^*$), weak convergence to $\mathrm{CLE}_6$ (sandwiching between open/closed annuli) yields
+\[
+\tfrac{1}{2} p_1^{\mathrm{CLE}_6}(r/2, 2R)
+\le \liminf_{k \to \infty} \mathbb{P}_{\widetilde{T}_k}\big(A_{1, B}(0; r, R)\big)
+\le \limsup_{k \to \infty} \mathbb{P}_{\widetilde{T}_k}\big(A_{1, B}(0; r, R)\big)
+\le p_1^{\mathrm{CLE}_6}(2r, R/2).
+\]
+\item For $j \ge 2$ and $\sigma = \sigma_0 = (W, B, W, B, \dots)$, let $b_j^{\mathrm{ep}, \widetilde{T}_k}(0; r, R)$ be the probability on $\widetilde{T}_k$ that the annular exploration process started at a fixed point $a \in \partial B(0, R)$ (equivalently, the chordal exploration path in the universal cover $\widetilde{A}(0; r, R)$, with white inner boundary, white outer boundary clockwise of $a$, and black outer boundary counterclockwise of $a$) makes at least $j - 1$ crossings between $\partial B(0, r)$ and $\partial B(0, R)$ before its disconnection time $T_{\mathrm{disc}}$ (\cite[Section~4.1]{SmirnovWerner2001}).
+Since the probability of winding more than $M$ turns in $\widetilde{A}(0; r, R)$ before $T_{\mathrm{disc}}$ decays exponentially in $M$ by uniform RSW on $\widetilde{T}_k$, truncating $\widetilde{A}(0; r, R)$ to bounded $M$-turn Jordan domains, applying Theorem~\ref{thm:full-scaling-limits}(1) and the uniform polychromatic $6$-arm bound~\eqref{eq:six-arm-bound} to exclude near-touching disconnection pathologies (as in~\cite[Section~4.1, eqs.~(11)--(12)]{SmirnovWerner2001}), and letting $M \to \infty$ gives
+\[
+\lim_{k \to \infty} b_j^{\mathrm{ep}, \widetilde{T}_k}(0; r, R) = b_j^{\mathrm{sle}}(r, R) = (R/r)^{-(j^2 - 1)/12 + o(1)} \qquad \text{as } R/r \to \infty
+\]
+by~\cite[eqs.~(12)--(13)]{SmirnovWerner2001}.
+At the discrete level on $\widetilde{T}_k$ (uniformly in $k$ for all sufficiently large $k$ and $0 < r < R/2$), we have the exact two-sided comparison (cf.~\cite[Remark~6, eqs.~(15) and~(22)]{SmirnovWerner2001}):
+\begin{equation}
+\label{eq:arm-vs-ep-sandwich}
+b_j^{\mathrm{ep}, \widetilde{T}_k}(0; r, R)
+\le \mathbb{P}_{\widetilde{T}_k}\big(A_{j, \sigma_0}(0; r, R)\big)
+\le C_0(j, T)\, b_j^{\mathrm{ep}, \widetilde{T}_k}(0; r, 2R).
+\end{equation}
+Indeed, for the lower bound, the first exploration crossing from $a$ to $\partial B(0, r)$ creates a white crossing on its left and a black crossing on its right, and each subsequent crossing $m \in \{2, \dots, j - 1\}$ before $T_{\mathrm{disc}}$ creates a new vertex-disjoint crossing of alternating color in counterclockwise order, yielding $A_{j, \sigma_0}(0; r, R)$.
+For the upper bound, arm separation and extendability (Proposition~\ref{prop:arm-sep-qm}(1)--(2), uniformly in $k$ by~\eqref{eq:KT-bilip}) reduce $A_{j, \sigma_0}(0; r, R)$ up to a constant $C_1'(j, T)$ to separated arms $\gamma_0, \gamma_1, \dots, \gamma_{j-1}$ of colors $(W, B, W, B, \dots)$ in $A(0; r, R)$, which extend across $A(0; R, 2R)$ in $j$ pairwise disjoint RSW tubes (with $a \in \partial B(0, 2R)$ placed between the outer landing arcs of $\gamma_0 = W$ and $\gamma_1 = B$) with probability $\ge c_2'(j, T) > 0$; lifted to $\widetilde{A}(0; r, 2R)$ in a single $2\pi$-period with $\tilde{\gamma}_0$ clockwise of $a$ and $\tilde{\gamma}_1, \dots, \tilde{\gamma}_{j-1}$ counterclockwise of $a$, $\tilde{\gamma}_0$ forms an impassable white barrier below $a$ and $\tilde{\gamma}_1, \dots, \tilde{\gamma}_{j-1}$ force $j - 1$ alternating crossings of the exploration path before $T_{\mathrm{disc}}$.
+\end{itemize}
+
+Set $p_1^*(r, R) := \frac{1}{2} p_1^{\mathrm{CLE}_6}(r/2, 2R)$, $p_1^{**}(r, R) := p_1^{\mathrm{CLE}_6}(2r, R/2)$ for $j = 1$, and $p_{j, \sigma_0}^*(r, R) := b_j^{\mathrm{sle}}(r, R)$, $p_{j, \sigma_0}^{**}(r, R) := C_0(j, T)\, b_j^{\mathrm{sle}}(r, 2R)$ for $j \ge 2$.
+In both cases $p_{j, \sigma}^*(r, R)$ and $p_{j, \sigma}^{**}(r, R)$ scale as $(R/r)^{-\xi_{\mathrm{arm}}(\sigma) + o(1)}$ as $R/r \to \infty$.
+Choose a fixed scale ratio $\rho \ge 20 K_T^2$ sufficiently large that
+\begin{equation}
+\label{eq:rho-choice}
+\frac{\log(2/c_1) + \log(2 C_1)}{\log \rho} < \frac{\epsilon}{2},
+\quad
+p_{j,\sigma}^*\!\big(1/(2K_T), 3\rho\big) \ge 2 \rho^{-\xi_{\mathrm{arm}}(\sigma) - \epsilon/2},
+\quad
+p_{j,\sigma}^{**}\!\big(3, \rho/(2K_T)\big) \le \frac{1}{2} \rho^{-\xi_{\mathrm{arm}}(\sigma) + \epsilon/2}.
+\end{equation}
+
+We claim that there exists $R_0 = R_0(\rho, \epsilon, j, T) < \infty$ such that for \emph{all} $R \ge R_0$ and \emph{all} $x \in \mathbb{C}$,
+\begin{equation}
+\label{eq:uniform-shell-bound}
+\rho^{-\xi_{\mathrm{arm}}(\sigma) - \epsilon/2}
+\le \mathbb{P}\big(A_{j, \sigma}(x; R, \rho R)\big)
+\le \rho^{-\xi_{\mathrm{arm}}(\sigma) + \epsilon/2}.
+\end{equation}
+Suppose for contradiction that~\eqref{eq:uniform-shell-bound} fails along a sequence of radii $R_k \to \infty$ and centers $x_k \in \mathbb{C}$.
+By $\Lambda$-periodicity we may shift each $x_k$ into the bounded fundamental domain $\mathcal{D}$ (so $|x_k| \le d_\Lambda = o(R_k)$).
+Set $\varepsilon_k := 1/R_k \downarrow 0$ and pass to a subsequence along which $\mu_{\varepsilon_k} \to \mu^* \in \mathcal{K}_T$.
+In the rescaled coordinates $\widetilde{T}_k = M_{\mu_{\varepsilon_k}}(T_{\varepsilon_k})$, since $M_{\mu_{\varepsilon_k}}(\varepsilon_k x_k) \to 0$, the bi-Lipschitz bounds~\eqref{eq:KT-bilip} guarantee with strict positive margin on both boundaries that for all sufficiently large $k$,
+\[
+A\big(3, \rho/(2K_T)\big) \subset M_{\mu_{\varepsilon_k}}\big(A(\varepsilon_k x_k; 1, \rho)\big) \subset A\big(1/(2K_T), 3\rho\big).
+\]
+Crossing a thinner annulus is implied by crossing a thicker annulus, so for all large $k$,
+\[
+\mathbb{P}_{\widetilde{T}_k}\big(A_{j,\sigma}(0; 1/(2K_T), 3\rho)\big)
+\le \mathbb{P}_T\big(A_{j,\sigma}(x_k; R_k, \rho R_k)\big)
+\le \mathbb{P}_{\widetilde{T}_k}\big(A_{j,\sigma}(0; 3, \rho/(2K_T))\big).
+\]
+By the $j = 1$ convergence above or~\eqref{eq:arm-vs-ep-sandwich} together with $b_j^{\mathrm{ep}, \widetilde{T}_k} \to b_j^{\mathrm{sle}}$ (for $j \ge 2$, $\sigma = \sigma_0$), we obtain
+\[
+p_{j,\sigma}^*\!\big(1/(2K_T), 3\rho\big)
+\le \liminf_{k \to \infty} \mathbb{P}_T\big(A_{j,\sigma}(x_k; R_k, \rho R_k)\big)
+\le \limsup_{k \to \infty} \mathbb{P}_T\big(A_{j,\sigma}(x_k; R_k, \rho R_k)\big)
+\le p_{j,\sigma}^{**}\!\big(3, \rho/(2K_T)\big).
+\]
+By~\eqref{eq:rho-choice}, for all large $k$ this places $\mathbb{P}_T(A_{j,\sigma}(x_k; R_k, \rho R_k))$ strictly inside $[\rho^{-\xi_{\mathrm{arm}}(\sigma) - \epsilon/2}, \rho^{-\xi_{\mathrm{arm}}(\sigma) + \epsilon/2}]$, contradicting the choice of $(x_k, R_k)$ and proving~\eqref{eq:uniform-shell-bound}.
+
+\emph{Step 2: Iteration via quasi-multiplicativity.}
+For any $R \ge \rho R_0$, let $m := \lfloor \log_\rho(R/R_0) \rfloor \ge 1$.
+Iterating Proposition~\ref{prop:arm-sep-qm}(2)--(3) across the $m$ concentric shells $[R_0 \rho^i, R_0 \rho^{i+1}]$ ($i = 0, \dots, m-1$) and applying~\eqref{eq:uniform-shell-bound} on each shell gives
+\[
+c(R_0, \rho, T)\, c_1^m \rho^{-m(\xi_{\mathrm{arm}}(\sigma) + \epsilon/2)}
+\le \alpha_{j,\sigma}(r_0, R)
+\le C(R_0, \rho, T)\, C_1^m \rho^{-m(\xi_{\mathrm{arm}}(\sigma) - \epsilon/2)}.
+\]
+Taking logarithms, dividing by $\log R$, and letting $R \to \infty$ (so $m / \log_\rho R \to 1$) yields, by~\eqref{eq:rho-choice},
+\[
+-\xi_{\mathrm{arm}}(\sigma) - \epsilon
+\le \liminf_{R \to \infty} \frac{\log \alpha_{j,\sigma}(r_0, R)}{\log R}
+\le \limsup_{R \to \infty} \frac{\log \alpha_{j,\sigma}(r_0, R)}{\log R}
+\le -\xi_{\mathrm{arm}}(\sigma) + \epsilon.
+\]
+Sending $\epsilon \downarrow 0$ proves the bulk limit in~\eqref{eq:full-arm-exponents}.
+
+\emph{Step 3: Half-plane arms.}
+For every $\mu \in \mathcal{K}_T$, the orientation-preserving real-linear map $M_\mu(z) = z + \mu\bar{z}$ maps $\mathbb{H}$ onto the rotated half-plane $e^{i\phi(\mu)}\mathbb{H}$ ($\phi(\mu) = \arg(1 + \mu)$).
+In Step 1, shifting $x_k \in \mathbb{R}$ by $\lambda_k \in \Lambda$ into $\mathcal{D}$ shifts $(x_k, \mathbb{H})$ by $\varepsilon_k(x_k - \lambda_k) = O(d_\Lambda / R_k) = o(1)$ in rescaled coordinates; applying the converging rigid motion $\Psi_k(z) := e^{-i\phi(\mu_{\varepsilon_k})}\big(z - M_{\mu_{\varepsilon_k}}(\varepsilon_k(x_k - \lambda_k))\big)$ restores the exact half-plane $\mathbb{H}$ while preserving convergence of exploration interfaces in bounded Jordan domains to chordal $\mathrm{SLE}_6$ (by Theorem~\ref{thm:full-scaling-limits}(1) and translation/rotational invariance of chordal $\mathrm{SLE}_6$), sandwiching the image of $A^+(x_k; R_k, \rho R_k)$ between the fixed Euclidean half-annuli $A^+(0; 3, \rho/(2K_T))$ and $A^+(0; 1/(2K_T), 3\rho)$.
+By color-switching in a half-annulus (Lemma~\ref{lem:ordered-colors}), every $\sigma^+ \in \{B, W\}^j$ has the same probability as the alternating sequence, which is an exact chordal exploration-path crossing event in $A^+(0; r, R)$; by Theorem~\ref{thm:full-scaling-limits}(1) (with the uniform half-plane $3$-arm and bulk $6$-arm bounds of Theorem~\ref{thm:full-scaling-limits} Step 2) and Smirnov--Werner~\cite[Theorem~3, Section~3.1, eq.~(3)]{SmirnovWerner2001}, its chordal $\mathrm{SLE}_6$ limit probability scales as $(R/r)^{-\xi^+_{\mathrm{arm}}(j) + o(1)}$.
+Half-plane arm separation and quasi-multiplicativity hold on $T$ with zero symmetry by Proposition~\ref{prop:arm-sep-qm}(5) (cf.\ the remark in~\cite[Section~4.6]{Nolin2008}).
+Repeating Steps 1--2 verbatim yields the half-plane limit in~\eqref{eq:full-arm-exponents}.
+\end{proof}
+
+We now deduce the three purely critical ($p = 1/2$) cluster exponents directly from Theorem~\ref{thm:full-arm-exponents} ($\alpha_1(r_0, R) = R^{-5/48 + o(1)}$) and critical Euclidean RSW (Theorem~\ref{thm:all-scales-rsw}), with zero symmetry assumptions.
+Write $\mathcal{C}(v)$ for the black cluster of a vertex $v \in V(T)$ (empty if $v$ is white), $\tau_{1/2}(u, v) := \mathbb{P}(u \xleftrightarrow{B} v)$ for two-point connectivity, and $M_R := \max\{|\mathcal{C}(v) \cap W_R| : v \in W_R\}$ for the size of the largest black cluster inside $W_R := [-R, R]^2$.
+
+\begin{theorem}[Purely critical cluster exponents $\eta, \delta, d_f$ without symmetry]
+\label{thm:critical-cluster-exponents}
+Let $T$ be an arbitrary periodic planar triangulation at $p = 1/2$, and fix $v_0 \in V(T)$.
+Then:
+\begin{enumerate}
+\item \emph{(Two-point function, $\eta = 5/24$)} Uniformly over $u, v \in V(T)$ as $|u - v| \to \infty$,
+\[
+\tau_{1/2}(u, v) = |u - v|^{-5/24 + o(1)}.
+\]
+\item \emph{(Cluster-volume tail, $\delta = 91/5$)} As $n \to \infty$,
+\[
+\mathbb{P}\big(|\mathcal{C}(v_0)| \ge n\big) = n^{-5/91 + o(1)}.
+\]
+\item \emph{(Largest critical cluster, $d_f = 91/48$)} For every $\epsilon > 0$,
+\[
+\lim_{R \to \infty} \mathbb{P}\!\left(R^{91/48 - \epsilon} \le M_R \le R^{91/48 + \epsilon}\right) = 1,
+\qquad \text{and} \qquad
+\mathbb{E}[M_R] = R^{91/48 + o(1)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $r_0 := r_0(1, T)$ and write $\pi_1(R) := \alpha_1(r_0, R) = R^{-5/48 + o(1)}$ (Theorem~\ref{thm:full-arm-exponents}).
+Note that by $\Lambda$-periodicity and extendability, $\mathbb{P}(v \xleftrightarrow{B} \partial B(v, R)) \asymp_T \pi_1(R)$ uniformly in $v \in V(T)$ and $R \ge 2 r_0$.
+
+\emph{(1) Two-point function ($\eta = 5/24$).}
+Let $R := |u - v| \ge 10 r_0$.
+If $u \xleftrightarrow{B} v$, then both $A_{1,B}(u; r_0, R/3)$ and $A_{1,B}(v; r_0, R/3)$ occur in the disjoint balls $B(u, R/3)$ and $B(v, R/3)$ (separated by $R/3 > 2 d_{\max}$), so independence gives $\tau_{1/2}(u, v) \le \pi_1(R/3)^2 = R^{-5/24 + o(1)}$.
+Conversely, on the intersection of the five increasing events---$u \xleftrightarrow{B} \partial B(u, R/2)$, $v \xleftrightarrow{B} \partial B(v, R/2)$, a black circuit in $B(u, R/2)\setminus B(u, R/3)$ surrounding $B(u, R/3)$, a black circuit in $B(v, R/2)\setminus B(v, R/3)$ surrounding $B(v, R/3)$, and a black crossing of the rotated $2R \times (R/2)$ rectangle centered at $(u+v)/2$ along $v - u$---we have $u \xleftrightarrow{B} v$ (both arms necessarily cross their respective circuits, while the rectangle crossing passes within $R/4 < R/3$ of $u$ and $v$ and exits both $R/2$-balls).
+By Harris--FKG, extendability ($\pi_1(R/2) \asymp_T \pi_1(R/3)$), and Theorem~\ref{thm:all-scales-rsw} (gluing rectangles for ratio-$3/2$ circuits as in Lemma~\ref{lem:contour-replacement}), $\tau_{1/2}(u, v) \ge c(T) \pi_1(R/2)^2 = R^{-5/24 + o(1)}$.
+
+\emph{(2) Cluster-volume tail ($\delta = 91/5$).}
+For $R \ge 10 r_0$, set $X_R := |\mathcal{C}(v_0) \cap B(v_0, R)|$ and $E_R := \{v_0 \xleftrightarrow{B} \partial B(v_0, R)\}$.
+By the proof of part (1), $\tau_{1/2}(v_0, u) \asymp_T \pi_1(|v_0 - u|)^2$ uniformly for $|v_0 - u| \ge 10 r_0$, while quasi-multiplicativity (Proposition~\ref{prop:arm-sep-qm}(3)) together with the uniform fixed-ratio shell bound~\eqref{eq:uniform-shell-bound} (with $\epsilon = 1/10$, since $5/48 + 1/10 < 1/4$) yields the uniform ratio bound $\pi_1(r) \le C(T)(r/R)^{-1/4}\pi_1(R)$ for all $r_0 \le r \le R$.
+Hence
+\begin{equation}
+\label{eq:EXR}
+\mathbb{E}[X_R] = \sum_{u \in B(v_0, R)} \tau_{1/2}(v_0, u) \asymp_T \int_{r_0}^R r \pi_1(r)^2\,dr \asymp_T R^2 \pi_1(R)^2.
+\end{equation}
+To bound $\mathbb{E}[X_R^2] = \sum_{u, w \in B(v_0, R)} \mathbb{P}(v_0 \xleftrightarrow{B} u,\, v_0 \xleftrightarrow{B} w)$, for any triple $(v_0, u, w)$ let $s \le t$ be the smallest and second-smallest pairwise distances among $\{v_0, u, w\}$.
+The two closest vertices must each have a black arm to distance $s/3$, their $2s$-ball must have a black arm to distance $t/3$ (when $t \ge 10s$), and the third vertex must have a black arm to distance $t/3$, all in vertex-disjoint annuli; independence and quasi-multiplicativity of $\pi_1$ therefore give
+\[
+\mathbb{P}(v_0 \xleftrightarrow{B} u,\, v_0 \xleftrightarrow{B} w)
+\lesssim_T \pi_1(s)^2 \frac{\pi_1(t)}{\pi_1(s)} \pi_1(t)
+= \pi_1(s) \pi_1(t)^2.
+\]
+Summing over $u, w \in B(v_0, R)$ (three choices for the closest pair) yields
+\begin{equation}
+\label{eq:EXR2}
+\mathbb{E}[X_R^2]
+\lesssim_T \int_{r_0}^{2R} t \pi_1(t)^2 \left(\int_{r_0}^t s \pi_1(s)\,ds\right) dt
+\lesssim_T R^4 \pi_1(R)^3.
+\end{equation}
+
+For the \emph{upper bound}, given large $n$, choose $R = R(n)$ so that $R^2 \pi_1(R) \asymp n$ (hence $R = n^{48/91 + o(1)}$ and $\pi_1(R) = n^{-5/91 + o(1)}$).
+By Markov's inequality and~\eqref{eq:EXR},
+\[
+\mathbb{P}(|\mathcal{C}(v_0)| \ge n)
+\le \mathbb{P}(E_R) + \mathbb{P}(X_R \ge n)
+\le \mathbb{P}(E_R) + \frac{\mathbb{E}[X_R]}{n}
+\lesssim_T \pi_1(R) + \frac{R^2 \pi_1(R)^2}{R^2 \pi_1(R)}
+\asymp_T \pi_1(R) = n^{-5/91 + o(1)}.
+\]
+For the \emph{lower bound}, by Harris--FKG gluing for each $u \in B(v_0, 3R/4) \setminus B(v_0, R/2)$ (intersecting the three increasing events $v_0 \xleftrightarrow{B} \partial B(v_0, R)$, $u \xleftrightarrow{B} \partial B(u, 2R)$---which forces $u$'s arm to exit $B(v_0, R)$ while retaining probability $\asymp_T \pi_1(R)$ by extendability---and a black circuit in $B(v_0, R) \setminus B(v_0, 3R/4)$ surrounding $B(v_0, 3R/4)$), $\mathbb{E}[X_R \mathbf{1}_{E_R}] \gtrsim_T R^2 \pi_1(R)^2$, so $\mathbb{E}[X_R \mid E_R] \gtrsim_T R^2 \pi_1(R)$.
+Meanwhile~\eqref{eq:EXR2} gives $\mathbb{E}[X_R^2 \mid E_R] \le \mathbb{E}[X_R^2]/\mathbb{P}(E_R) \lesssim_T (R^2 \pi_1(R))^2 \lesssim_T (\mathbb{E}[X_R \mid E_R])^2$.
+By the Paley--Zygmund inequality under $\mathbb{P}(\cdot \mid E_R)$, there exist constants $c', c'' > 0$ depending only on $T$ such that $\mathbb{P}(X_R \ge c' R^2 \pi_1(R) \mid E_R) \ge c''$, hence
+\[
+\mathbb{P}\big(|\mathcal{C}(v_0)| \ge c' R^2 \pi_1(R)\big) \ge c'' \mathbb{P}(E_R) \asymp_T \pi_1(R).
+\]
+Choosing $R := \inf\{r \ge 10 r_0 : c' r^2 \pi_1(r) \ge n\}$ and setting $R_1 := R + 1$ (ensuring $c' R_1^2 \pi_1(R_1) \ge n$ even if $\pi_1(r)$ has a downward jump at $R$, while $c' R_1^2 \pi_1(R_1) \asymp_T n$ and $R_1 = n^{48/91 + o(1)}$ by extendability) gives $\mathbb{P}(|\mathcal{C}(v_0)| \ge n) \ge c''' \pi_1(R_1) = n^{-5/91 + o(1)}$.
+
+\emph{(3) Largest critical cluster ($d_f = 91/48$).}
+Fix $\epsilon > 0$.
+For the upper bound, set $N_+ := R^{91/48 + \epsilon}$ and $Z := |\{v \in W_R : |\mathcal{C}(v)| \ge N_+\}|$.
+If $M_R \ge N_+$, then at least $N_+$ vertices of $W_R$ belong to a cluster of size at least $N_+$, so $Z \ge N_+$.
+By Markov's inequality and part (2),
+\[
+\mathbb{P}(M_R \ge N_+)
+\le \frac{\mathbb{E}[Z]}{N_+}
+\lesssim_T \frac{R^2 N_+^{-5/91 + o(1)}}{N_+}
+= R^2 N_+^{-96/91 + o(1)}
+= R^{-\frac{96}{91}\epsilon + o(1)} \longrightarrow 0
+\qquad (R \to \infty).
+\]
+For the lower bound, let $k := \lfloor R^{\epsilon/4} \rfloor$ and pack $k^2$ pairwise vertex-disjoint squares $B_1, \dots, B_{k^2} \subset W_R$ of side $r := R/(2k)$ (separated by margins of $R/(4k) \gg d_{\max}$).
+In each $B_i$, let $S_i := \{v \in \frac{1}{4} B_i : v \xleftrightarrow{B} \partial(\frac{1}{2} B_i)\}$ and let $C_i$ be the event that $\frac{1}{2} B_i \setminus \frac{1}{4} B_i$ contains a black circuit surrounding $\frac{1}{4} B_i$.
+On $C_i$, every vertex of $S_i$ lies in the same black cluster inside $B_i$, so $M_R \ge |S_i|$.
+The exact same first- and second-moment calculation as in~\eqref{eq:EXR}--\eqref{eq:EXR2} gives $\mathbb{E}[|S_i|] \asymp_T r^2 \pi_1(r)$ and $\mathbb{E}[|S_i|^2] \lesssim_T (r^2 \pi_1(r))^2$, so Paley--Zygmund gives $\mathbb{P}(|S_i| \ge c_0 r^2 \pi_1(r)) \ge p_1(T) > 0$.
+Since $\{|S_i| \ge c_0 r^2 \pi_1(r)\}$ and $C_i$ are both increasing, Harris--FKG and Theorem~\ref{thm:all-scales-rsw} give $\mathbb{P}(\{|S_i| \ge c_0 r^2 \pi_1(r)\} \cap C_i) \ge p_1(T) c_{\mathrm{circ}}(T) =: p_0(T) > 0$.
+By independence across $B_1, \dots, B_{k^2}$,
+\[
+\mathbb{P}\big(M_R < c_0 r^2 \pi_1(r)\big) \le (1 - p_0(T))^{k^2} \longrightarrow 0,
+\]
+and $c_0 r^2 \pi_1(r) = (R/k)^{91/48 + o(1)} = R^{91/48 - \frac{91}{192}\epsilon + o(1)} \ge R^{91/48 - \epsilon}$ for all large $R$.
+Finally, for the expectation $\mathbb{E}[M_R]$, the lower bound $\mathbb{E}[M_R] \ge R^{91/48 - \epsilon}\mathbb{P}(M_R \ge R^{91/48 - \epsilon}) \ge \frac{1}{2} R^{91/48 - \epsilon}$ is immediate, while for any $\eta' \in (0, 1/91)$ part (2) gives $\mathbb{P}(|\mathcal{C}(v)| \ge x) \le C_{\eta'} x^{-5/91 + \eta'}$ for all $x \ge 1$ and hence $\mathbb{P}(M_R \ge x) \le C'_{\eta'} R^2 x^{-96/91 + \eta'}$; integrating from $x = N_+ := R^{91/48 + \epsilon}$ to $\infty$ yields
+\[
+\mathbb{E}[M_R] \le N_+ + \int_{N_+}^\infty \mathbb{P}(M_R \ge x)\,dx \le N_+ + C''_{\eta'} R^2 N_+^{-5/91 + \eta'} \le 2 R^{91/48 + \epsilon}
+\]
+for $\eta'$ small enough and $R$ large enough. Sending $\epsilon \downarrow 0$ gives $\mathbb{E}[M_R] = R^{91/48 + o(1)}$.
+\end{proof}
+
+\subsection{Near-critical Continuity Bootstrap and scaling relations}
+\label{subsec:near-critical}
+
+Fix a reference vertex $v_0 \in V(T)$.
+For $p \in (0, 1)$, let $\theta(p) := \mathbb{P}_p(|\mathcal{C}(v_0)| = \infty)$ be the percolation probability, $\chi(p) := \mathbb{E}_p[|\mathcal{C}(v_0)| \, \mathbf{1}_{\{|\mathcal{C}(v_0)| < \infty\}}]$ the mean finite cluster size, and (for $p < 1/2$ and any nonzero lattice vector $u \in \Lambda$) let $\xi_u(p) := \big(\lim_{m \to \infty} -\frac{1}{m|u|} \log \mathbb{P}_p(v_0 \xleftrightarrow{B} v_0 + mu)\big)^{-1}$ be the directional correlation length (the limit exists by subadditivity from Harris--FKG).
+Set $r_0 := r_0^{\mathrm{arm}}(4, T)$ and
+\[
+r_* := \max\big(r_0^{\mathrm{arm}}(4, T),\, r_0^{\mathrm{arm}}(5, T),\, r_0^{\mathrm{RSW}}(2, T),\, r_0^{\mathrm{RSW}}(4, T),\, 10(d_{\max} + d_\Lambda)\big),
+\]
+where $r_0^{\mathrm{arm}}$ and $r_0^{\mathrm{RSW}}$ denote the critical arm and RSW threshold scales from Proposition~\ref{prop:arm-sep-qm} and Theorem~\ref{thm:all-scales-rsw}.
+For any threshold $\tau \in (0, 1/2)$, define the \emph{two-color first-drop correlation length}
+\[
+\begin{aligned}
+L_{\mathrm{drop}}(p; \tau) := \inf\!\Big\{n \in [r_*, \infty) : \exists\, x \in \mathbb{C},\, \phi \in [0, 2\pi) \text{ such that } &\\
+\min\!\big(\mathbb{P}_p(H_B(x + R_\phi(2n, n))),\, \mathbb{P}_p(H_W(x + R_\phi(2n, n)))\big) &< \tau\Big\}.
+\end{aligned}
+\]
+We also define the intrinsic near-critical scale (for a small constant $\eta_0 = \eta_0(T) > 0$ chosen below, with $\inf \emptyset := \infty$)
+\begin{equation}
+\label{eq:Lstar-def}
+L^*(p; \eta_0) := \inf\!\Big\{n \in [r_*, \infty) : |p - 1/2|\, n^2 \alpha_4(r_0, n) \ge \eta_0\Big\}.
+\end{equation}
+By Theorem~\ref{thm:full-arm-exponents}, $\alpha_4(r_0, n) = n^{-5/4 + o(1)}$, so $n^2 \alpha_4(r_0, n) = n^{3/4 + o(1)}$ and therefore
+\begin{equation}
+\label{eq:Lstar-exponent}
+L^*(p; \eta_0) = |p - 1/2|^{-4/3 + o(1)} \qquad \text{as } p \to 1/2 \; (p \neq 1/2)
+\end{equation}
+for every fixed $\eta_0 > 0$.
+
+We first establish a completely self-contained, degree-free near-critical arm stability lemma relying exclusively on scalar-parameter (homogeneous) Propositions~\ref{prop:arm-sep-qm} and~\ref{prop:five-arm}.
+
+\begin{lemma}[Homogeneous near-critical arm stability without degree or symmetry assumptions]
+\label{lem:homog-arm-stability}
+Let $T$ be an arbitrary periodic planar triangulation, let $p \in (1/2, 3/4]$, and let $N \in [r_*, \infty)$.
+Suppose uniform two-color Euclidean RSW holds on $[r_*, N]$ with RSW function $c_{\mathrm{RSW}}(\cdot) > 0$ for all $q' \in [1 - p, p]$ (that is, every $\phi$-aligned $\rho r \times r$ rectangle $R = x + R_\phi(\rho r, r)$ with $r, \rho r \in [r_*, N]$ satisfies $c_{\mathrm{RSW}}(\rho) \le \mathbb{P}_{q'}(H_B(R)) \le 1 - c_{\mathrm{RSW}}(1/\rho)$, and the same for $H_W(R)$, and for $V_B(R), V_W(R)$ with $\rho$ replaced by $1/\rho$).
+Then:
+\begin{enumerate}
+\item \emph{(Degree-free integral four-arm bound)} There exists $C_{\mathrm{int}} = C_{\mathrm{int}}(c_{\mathrm{RSW}}, T) < \infty$ such that
+\begin{equation}
+\label{eq:integral-alpha4}
+\int_{1/2}^{p} N^2 \alpha_4^{(q')}(r_0, N)\,dq' \le C_{\mathrm{int}}.
+\end{equation}
+\item \emph{(Homogeneous arm stability)} For every $j \ge 1$ and $\sigma \in \{B, W\}^j$, with $r_0(j) := r_0(j, T, r_*, c_{\mathrm{RSW}})$ from Proposition~\ref{prop:arm-sep-qm}, there exist constants $0 < c_{\mathrm{st}} \le C_{\mathrm{st}} < \infty$ (depending only on $j, T$, and $c_{\mathrm{RSW}}$) such that for all $q' \in [1 - p, p]$, all $x \in \mathbb{C}$, and all $r_0(j) \le r < R \le N$,
+\begin{equation}
+\label{eq:homog-arm-stability}
+c_{\mathrm{st}}\, \mathbb{P}_{1/2}\big(A_{j, \sigma}(x; r, R)\big)
+\le \mathbb{P}_{q'}\big(A_{j, \sigma}(x; r, R)\big)
+\le C_{\mathrm{st}}\, \mathbb{P}_{1/2}\big(A_{j, \sigma}(x; r, R)\big).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Under the uniform Euclidean RSW hypothesis, Propositions~\ref{prop:arm-sep-qm} and~\ref{prop:five-arm} hold uniformly at every fixed homogeneous parameter $q' \in [1 - p, p]$ up to scale $N$ with constants depending only on $c_{\mathrm{RSW}}$ and $T$.
+
+\emph{Step A: Proof of~\eqref{eq:integral-alpha4}.}
+Fix a constant scale $s_0 = s_0(c_{\mathrm{RSW}}, T) \ge \max(r_0(4, T, r_*, c_{\mathrm{RSW}}), 20 d_{\max})$ large enough for RSW corridor gluing below.
+If $N < 100 s_0$, then~\eqref{eq:integral-alpha4} holds trivially with $C_{\mathrm{int}} = \frac{1}{4}(100 s_0)^2$; assume $N \ge 100 s_0$.
+Via Lemma~\ref{lem:det-polygonal-disk} applied to $[0, 1]^2$ on $T_{1/N}$, take a deterministic finite simple triangulated disk $Q_T \subset T$ whose boundary primal cycle stays within Hausdorff distance $2 d_{\max}$ of $\partial([0, N]^2)$, partitioned into four counterclockwise contiguous boundary arcs $L, B, R, U$ (left, bottom, right, top) sharing their four distinct corner vertices, so exact planar triangulation duality $\{H_B(Q_T)\}^c = V_W(Q_T)$ holds on $Q_T$ (the Hex theorem on a triangulated disk; see~\cite{CompanionI}).
+Pack $M \asymp (N / s_0)^2$ points $x_1, \dots, x_M \in [\frac{1}{4}N, \frac{3}{4}N]^2$ with pairwise disjoint balls $B(x_k, 8 s_0)$.
+Inside each $B(x_k, 2 s_0)$, take a deterministic triangulated disk $U_k \subset T$ approximating $x_k + [-s_0, s_0]^2$ within $2 d_{\max}$, with boundary primal cycle $\partial U_k$ partitioned into four pairwise vertex-disjoint counterclockwise contiguous arcs $J_L, J_B, J_R, J_T$ satisfying $\operatorname{dist}(J_L, J_R) > d_{\max}$ and $\operatorname{dist}(J_B, J_T) > d_{\max}$.
+Let $\mathcal{E}_{\mathrm{ext}}(k)$ be the event on $V(Q_T) \setminus V(U_k)$ that there exist four vertex-disjoint arms in $Q_T \setminus U_k$---a black path $\alpha_L$ from $L$ to a neighbor of $J_L$, a white path $\alpha_B$ from $B$ to a neighbor of $J_B$, a black path $\alpha_R$ from $R$ to a neighbor of $J_R$, and a white path $\alpha_T$ from $U$ to a neighbor of $J_T$---and let $\mathcal{E}_\partial(k)$ be the event on $V(\partial U_k)$ that every vertex of $J_L \cup J_R$ is black and every vertex of $J_B \cup J_T$ is white.
+On $\mathcal{E}_{\mathrm{ext}}(k) \cap \mathcal{E}_\partial(k)$, because $\partial U_k$ consists of four alternating monochromatic arcs (creating exactly four color-change boundary edges), exact planar duality gives $\{H_B(U_k)\}^c = V_W(U_k)$ on $U_k$, which together with $\{H_B(Q_T)\}^c = V_W(Q_T)$ implies the deterministic equivalence $H_B(Q_T) \iff H_B(U_k)$ (a black $J_L\text{--}J_R$ crossing of $U_k$ joins $\alpha_L$ to $\alpha_R$ giving $H_B(Q_T)$, while its absence yields a white $J_B\text{--}J_T$ crossing of $U_k$ joining $\alpha_B$ to $\alpha_T$ giving $V_W(Q_T) = H_B(Q_T)^c$).
+Because $\operatorname{dist}(J_L, J_R) > d_{\max}$ and $\operatorname{dist}(J_B, J_T) > d_{\max}$, $H_B(U_k)$ is false when all interior vertices $V_{\mathrm{int}}(U_k) := V(U_k) \setminus V(\partial U_k)$ are white and true when all vertices of $V_{\mathrm{int}}(U_k)$ are black; flipping $V_{\mathrm{int}}(U_k)$ one vertex at a time from all-white to all-black produces a deterministic interior configuration $\omega^{(k)}$ on $V_{\mathrm{int}}(U_k)$ in which some vertex $w_k \in V_{\mathrm{int}}(U_k)$ is deterministically pivotal for $H_B(U_k)$, and hence for $H_B(Q_T)$ on $\mathcal{E}_{\mathrm{ext}}(k) \cap \mathcal{E}_\partial(k)$.
+By $4$-arm separation on $A(x_k; 4s_0, N/8)$ (Proposition~\ref{prop:arm-sep-qm}(1)) and uniform RSW gluing in four pairwise separated corridors across $B(x_k, 4s_0) \setminus U_k$ and $Q_T \setminus B(x_k, N/8)$, we have $\mathbb{P}_{q'}(\mathcal{E}_{\mathrm{ext}}(k)) \ge c_1(c_{\mathrm{RSW}}, T)\alpha_4^{(q')}(r_0, N)$; by independence across the pairwise disjoint vertex sets $V(Q_T)\setminus V(U_k)$, $V(\partial U_k)$, $V_{\mathrm{int}}(U_k)$ (with $|V(U_k)| = O_{c_{\mathrm{RSW}}, T}(1)$ and $q' \in [1/2, 3/4]$),
+\[
+\mathbb{P}_{q'}\big(\exists\, v \in V(Q_T) \cap B(x_k, 2s_0) \text{ pivotal for } H_B(Q_T)\big)
+\ge c_1(c_{\mathrm{RSW}}, T)\, (1/4)^{|V(U_k)|}\, \alpha_4^{(q')}(r_0, N).
+\]
+Summing over the $M \asymp (N/s_0)^2$ disjoint balls in Russo's formula on $H_B(Q_T)$ and integrating from $1/2$ to $p$ yields
+\[
+1 \ge \mathbb{P}_p\big(H_B(Q_T)\big) - \mathbb{P}_{1/2}\big(H_B(Q_T)\big)
+\ge c'(c_{\mathrm{RSW}}, T) \int_{1/2}^p N^2 \alpha_4^{(q')}(r_0, N)\,dq',
+\]
+proving~\eqref{eq:integral-alpha4}.
+
+\emph{Step B: Homogeneous geometric-series bound on dyadic four-arm weights.}
+At any fixed homogeneous $q \in [1/2, p]$, placing independent blocking circuits across disjoint dyadic annuli inside $B(x, S) \setminus B(x, s)$ via uniform two-color RSW yields uniform one-arm decay $\alpha_1^{(q)}(s, S) \le C_0(c_{\mathrm{RSW}}, T)(s/S)^{c_1(c_{\mathrm{RSW}}, T)}$ for all $r_* \le s \le S \le N$.
+Combining Proposition~\ref{prop:five-arm}(1) at $q$ with Reimer's inequality (Theorem~\ref{thm:reimer}),
+\[
+c_5 (s/N)^2 \le \alpha_5^{(q)}(s, N) \le \alpha_4^{(q)}(s, N)\, \alpha_1^{(q)}(s, N)
+\le C_0\, \alpha_4^{(q)}(s, N)\,(s/N)^{c_1},
+\]
+so $\alpha_4^{(q)}(s, N) \ge c'(s/N)^{2 - c_1}$ for all $r_5 \le s \le N$.
+By homogeneous quasi-multiplicativity (Proposition~\ref{prop:arm-sep-qm}(3)) at $q$, for all $1 \le s \le N$ (interpreting $\alpha_4^{(q)}(r_0, s) := 1$ for $s < r_0$, and absorbing $s < \max(r_0, r_5)$ into $C''$ since $s^2 \le \max(r_0, r_5)^2 \lesssim (r_0/N)^{c_1} N^2 \alpha_4^{(q)}(r_0, N)$),
+\begin{equation}
+\label{eq:homog-geom-weight}
+s^2 \alpha_4^{(q)}(r_0, s) \le C''(c_{\mathrm{RSW}}, T)\, \left(\frac{\max(s, r_0)}{N}\right)^{c_1} N^2 \alpha_4^{(q)}(r_0, N).
+\end{equation}
+
+\emph{Step C: Homogeneous logarithmic differentiation for~\eqref{eq:homog-arm-stability}.}
+By exact $B \leftrightarrow W$ symmetry under $q' \mapsto 1 - q'$, we may assume $q' \in (1/2, p]$; replacing $p$ by $q'$ preserves all hypotheses with the same $c_{\mathrm{RSW}}$, so it suffices to compare $\mathbb{P}_p$ and $\mathbb{P}_{1/2}$.
+When $R \le 4 r$ or $R \le 64 r_0(j)$, both $\mathbb{P}_p(A_{j, \sigma}(x; r, R))$ and $\mathbb{P}_{1/2}(A_{j, \sigma}(x; r, R))$ are uniformly comparable (either via $j$ disjoint RSW corridors of width $\asymp r/(4j)$ when $r \ge 4j r_*$, or by bounded vertex count when $R \le 256 j r_* + 64 r_0(j)$ since $p \in [1/2, 3/4]$).
+Otherwise, by homogeneous quasi-multiplicativity and extendability (Proposition~\ref{prop:arm-sep-qm}(2)--(3)) at $p$ and $1/2$, we have $\mathbb{P}_q(A_{j, \sigma}(x; r, R)) \asymp \mathbb{P}_q(A_{j, \sigma}(x; r_0(j), R)) / \mathbb{P}_q(A_{j, \sigma}(x; r_0(j), r))$ (and for $R \in (N/4, N]$, $\mathbb{P}_q(A_{j, \sigma}(x; r_0(j), R)) \asymp \mathbb{P}_q(A_{j, \sigma}(x; r_0(j), N/4))$), so it suffices to prove $\mathbb{P}_p(A_{j, \sigma}(x; r_0(j), R)) \asymp \mathbb{P}_{1/2}(A_{j, \sigma}(x; r_0(j), R))$ for all $64 r_0(j) \le R \le N/4$.
+
+Fix such $R$ and write $S_R := x + [-R, R]^2$.
+Group $\sigma \in \{B, W\}^j$ (cutting cyclically at a color change when $\sigma$ is polychromatic) into $m$ maximal contiguous monochromatic packs of sizes $l_1, \dots, l_m$ ($\sum_{a=1}^m l_a = j$) with alternating colors $c_1, \dots, c_m \in \{B, W\}$ (so $m = 1$ if $\sigma$ is monochromatic and $m \ge 2$ is even if $\sigma$ is polychromatic).
+Set $c_j := 1/(8j)$, and place $m$ pairwise disjoint closed intervals $\tilde{I}_1, \dots, \tilde{I}_m$ of length $c_j R$ in left-to-right order along the top side of $\partial S_R$, separated from each other and from the corners of $S_R$ by distance $\ge c_j R$.
+Let $\tilde{A}^+$ (resp.\ $\tilde{A}^-$) be the increasing (resp.\ decreasing) event that for every black pack $a$ (resp.\ white pack $b$), $S_R \setminus B(x, r_0(j))$ contains $l_a$ (resp.\ $l_b$) vertex-disjoint black (resp.\ white) primal paths from $\partial B(x, r_0(j))$ to $\tilde{I}_a$ (resp.\ $\tilde{I}_b$), and set $\tilde{A} := \tilde{A}^+ \cap \tilde{A}^-$.
+When $m \ge 2$ is even, any two distinct packs of the same color are separated on both sides along $\partial S_R$ by packs of the opposite color, so planarity forces all $j$ paths in $\tilde{A}$ to be pairwise vertex-disjoint in cyclic order $\sigma$; hence $\tilde{A} \subset A_{j, \sigma}(x; r_0(j), R)$, while homogeneous arm separation and RSW gluing (Proposition~\ref{prop:arm-sep-qm}(1)) yield $\mathbb{P}_q(\tilde{A}) \asymp_{j, c_{\mathrm{RSW}}, T} \mathbb{P}_q(A_{j, \sigma}(x; r_0(j), R))$ uniformly for all $q \in [1/2, p]$.
+
+Now differentiate $q \mapsto \mathbb{P}_q(\tilde{A})$ directly at any fixed \emph{homogeneous} $q \in [1/2, p]$: by the multilinear Russo identity,
+\[
+\left|\frac{d}{dq}\mathbb{P}_q(\tilde{A})\right| \le \sum_{v \in V(T) \cap S_R^{(+d_{\max})}} \mathbb{P}_q(v \text{ pivotal for } \tilde{A}).
+\]
+If $v$ is pivotal for $\tilde{A} = \tilde{A}^+ \cap \tilde{A}^-$, then (up to swapping colors) $v$ is pivotal for $\tilde{A}^+$ while $\tilde{A}^-$ occurs: for some black pack $a$, Menger's theorem yields $l_a$ vertex-disjoint black paths to $\tilde{I}_a$ when $v$ is black (with $v$ on one of them) and a blocking simple primal path or cycle $c_a$ in $S_R \setminus B(x, r_0(j))$ separating $\partial B(x, r_0(j))$ from $\tilde{I}_a$ through $v$ (either a closed cycle surrounding $B(x, r_0(j))$ or a simple path joining the two complementary sides of $\partial S_R \setminus \tilde{I}_a$) that is white except at $v$ and at most $l_a - 1 \le j - 1$ other black defect vertices (each lying on one of the remaining $l_a - 1$ black paths).
+Partition $V(T) \cap S_R^{(+d_{\max})}$ into three zones:
+\begin{itemize}
+\item \emph{Inner ball ($|v - x| < 32 r_0(j)$):} For every vertex $v$ at $q \in [1/2, 3/4]$, $\mathbb{P}_q(v \text{ pivotal for } \tilde{A}) \le (\frac{1}{q} + \frac{1}{1-q})\mathbb{P}_q(\tilde{A}) \le 8\mathbb{P}_q(\tilde{A})$, and there are $O_{j, c_{\mathrm{RSW}}, T}(1)$ vertices in $B(x, 32 r_0(j))$, contributing $\le C_0(j, c_{\mathrm{RSW}}, T)\mathbb{P}_q(\tilde{A})$.
+\item \emph{Interior dyadic shells ($v \in A(x; 2^l, 2^{l+1})$ with $32 r_0(j) \le 2^l \le R/4$):} The three regions $A_1 := A(x; r_0(j), 2^{l-1})$, $B_v := B(v, 2^{l-2})$, and $A_2 := A(x; 2^{l+2}, R)$ are pairwise vertex-disjoint (separated by $\ge 2^{l-2} > 2 d_{\max}$). Inside $B_v$, either no defect on $c_a$ lies in $B(v, 2^{l-4})$ (giving $A_{4, \sigma_4}(v; r_0, 2^{l-5})$ directly), or the closest defect on $c_a$ to $v$ lies at a dyadic scale $2^{l'} \le 2^{l-4}$, forcing $A_{4, \sigma_4}(v; r_0, 2^{l'-1})$ (trivial factor $1$ if $2^{l'-1} \le r_0$) together with six arms $\sigma'_6 = (B, B, W, B, B, W)$ with at most $j - 1$ total defects across $A(v; \max(2^{l'+1}, 4 r_0), 2^{l-2})$ (the two extra black arms come from the black path through that defect). By Proposition~\ref{prop:arm-sep-qm}(2)--(4) at homogeneous $q$, Reimer's inequality ($\alpha_{6, \sigma'_6}^{(q)} \le \alpha_4^{(q)} (\alpha_1^{(q)})^2$), and uniform $1$-arm decay $\alpha_1^{(q)}(s, S) \le C_0(s/S)^{c_1}$, summing over $l'$ bounds this local event $E(v)$ by $\mathbb{P}_q(E(v)) \le C(j, c_{\mathrm{RSW}}, T)\alpha_4^{(q)}(r_0, 2^{l-2})$. By independence across $A_1, B_v, A_2$ and homogeneous quasi-multiplicativity/extendability at $q$, summing over all interior shells gives at most $C(j, c_{\mathrm{RSW}}, T)\mathbb{P}_q(\tilde{A})\sum_{l : 2^l \le R/4} (2^l)^2 \alpha_4^{(q)}(r_0, 2^{l-2})$.
+\item \emph{Outer shell ($v \in S_R^{(+d_{\max})} \setminus B(x, R/2)$):} Here $B(x, R/4)$ is disjoint from $B(v, c_j R/8)$ and $\mathbb{P}_q(A_{j, \sigma}(x; r_0(j), R/4)) \asymp \mathbb{P}_q(\tilde{A})$. Set $d_1 := \max(\operatorname{dist}(v, \partial S_R), 1)$ and let $d_2$ be the distance from $v$ to the nearest of the $2m + 4$ special boundary points (the endpoints of $\tilde{I}_1, \dots, \tilde{I}_m$ and the four corners of $S_R$).
+If $d_1 \ge c_j R/4$, $E(v)$ inside $B(v, c_j R/8)$ gives $\lesssim \alpha_4^{(q)}(r_0, R)$ across $O(R^2)$ vertices.
+If $d_1 < c_j R/4 \le d_2$, then $E(v)$ in $B(v, d_1/2)$ together with a half-plane $3$-arm event with at most $j - 1$ defects in $(B(v, c_j R/8) \setminus B(v, 2 d_1 + 4 d_{\max})) \cap S_R$ (from the arm through $v$ and the two sides of $c_a$ separating $\tilde{I}_a$, or both sides of the arm and one side of $c_a$ away from $\tilde{I}_a$) yields by Propositions~\ref{prop:arm-sep-qm}(4)--(5) and~\ref{prop:five-arm}(2) a bound $\lesssim \alpha_4^{(q)}(r_0, d_1)(d_1/R)^2 (1 + \log(R/d_1))^j$, whose sum over $O(R)$ perimeter sites per $d_1$ is $\lesssim R^{-1}\sum_{d_1=1}^{c_j R/4} d_1^2 \alpha_4^{(q)}(r_0, d_1)(1 + \log(R/d_1))^j$.
+If $d_1 \le d_2 < c_j R/4$, then $E(v)$ in $B(v, d_1/2)$, half-plane $3$-arm with $\le j - 1$ defects in $B(v, d_2/2) \setminus B(v, 2 d_1 + 4 d_{\max})$, and half-plane $2$-arm with $\le j - 1$ defects in $B(v, c_j R/8) \setminus B(v, 2 d_2 + 4 d_{\max})$ (formed by the arm heading to $B(x, r_0(j))$ and the strand of $c_a$ heading to the opposite side of $\tilde{I}_a$, bounded via Proposition~\ref{prop:five-arm}(2); with trivial factor $1$ whenever an annulus is empty or below $r_0$, and replacing $d_1, d_2$ by $\max(d_1, r_0), \max(d_2, r_0)$ in the power factors) yield $\lesssim \alpha_4^{(q)}(r_0, d_1)(d_1/d_2)^2(1 + \log(d_2/d_1))^j (d_2/R)(1 + \log(R/d_2))^j$ over $O(1)$ sites per $(d_1, d_2)$.
+\end{itemize}
+Applying~\eqref{eq:homog-geom-weight} to every sum above (noting $\int_0^1 u^{c_1}(1 + |\log u|)^j\,du < \infty$) collapses all three zones into
+\[
+\left|\frac{d}{dq}\log \mathbb{P}_q(\tilde{A})\right|
+\le C_0(j, c_{\mathrm{RSW}}, T) + C_1(j, c_{\mathrm{RSW}}, T)\, N^2 \alpha_4^{(q)}(r_0, N).
+\]
+Integrating over $q \in [1/2, p]$ and substituting~\eqref{eq:integral-alpha4} gives $|\log(\mathbb{P}_p(\tilde{A})/\mathbb{P}_{1/2}(\tilde{A}))| \le \frac{1}{4} C_0 + C_1 C_{\mathrm{int}}$, proving~\eqref{eq:homog-arm-stability}.
+\end{proof}
+
+\begin{theorem}[Near-critical Continuity Bootstrap without symmetry]
+\label{thm:continuity-bootstrap}
+Let $T$ be an arbitrary periodic planar triangulation (no rotational or reflection symmetry assumed).
+There exist $\eta_0 = \eta_0(T) > 0$, $\tau_0 = \tau_0(T) \in (0, 1/2)$, and $\delta_0 = \delta_0(T) \in (0, 1/2)$ such that:
+\begin{enumerate}
+\item \emph{(Near-critical RSW and arm stability up to $L^*$)} For every $p \in (1/2 - \delta_0, 1/2 + \delta_0)$ (with $L^*(1/2; \eta_0) = \infty$), uniform Euclidean RSW holds on $[r_*, L^*(p; \eta_0)]$ for every $q \in [1/2 - |p - 1/2|, 1/2 + |p - 1/2|]$: for every $\rho > 0$ there exists $c(\rho) = c(\rho, T) > 0$ (independent of $p, q$) such that every $\phi$-aligned $\rho r \times r$ rectangle $R = x + R_\phi(\rho r, r)$ ($x \in \mathbb{C}$, $\phi \in [0, 2\pi)$) with both side lengths $r, \rho r \in [r_*, L^*(p; \eta_0)]$ satisfies $c(\rho) \le \mathbb{P}_q(H_B(R)) \le 1 - c(1/\rho)$ (and the same for $H_W(R)$, and for $V_B(R), V_W(R)$ with $\rho$ replaced by $1/\rho$).
+Consequently, for every $j \ge 1$ and $\sigma \in \{B, W\}^j$,
+\begin{equation}
+\label{eq:near-crit-arm-stability}
+\mathbb{P}_q\big(A_{j, \sigma}(x; r, R)\big) \asymp_{j, T} \mathbb{P}_{1/2}\big(A_{j, \sigma}(x; r, R)\big)
+\end{equation}
+uniformly in $p \in (1/2 - \delta_0, 1/2 + \delta_0)$, $q$ between $p$ and $1 - p$, $x \in \mathbb{C}$, and $r_0(j, T) \le r < R \le L^*(p; \eta_0)$.
+\item \emph{(Exact two-sided exponent $\nu = 4/3$ for $L_{\mathrm{drop}}$)} For every $\tau \in (0, \tau_0]$,
+\[
+L_{\mathrm{drop}}(p; \tau) = |p - 1/2|^{-4/3 + o(1)} \qquad \text{as } p \to 1/2 \; (p \neq 1/2).
+\]
+\item \emph{(Exact one-sided bounds on $\xi_u, \theta, \chi$)} For every nonzero $u \in \Lambda$,
+\begin{align*}
+\xi_u(p) &\ge |p - 1/2|^{-4/3 + o(1)} \quad (p \uparrow 1/2), \\
+\theta(p) &\le (p - 1/2)^{5/36 + o(1)} \quad (p \downarrow 1/2), \\
+\chi(p) &\ge (1/2 - p)^{-43/18 + o(1)} \quad (p \uparrow 1/2).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $p = 1/2$, item (1) is immediate from Theorem~\ref{thm:all-scales-rsw}.
+For $p \neq 1/2$, by exact $B \leftrightarrow W$ symmetry under $p \mapsto 1 - p$, we may assume $p \in (1/2, 1/2 + \delta_0)$ in parts (1)--(2), taking $\delta_0 = \delta_0(T) \in (0, 1/4]$ small enough that $L^*(p; \eta_0) \ge 2 r_*$ whenever $0 < |p - 1/2| < \delta_0$.
+Let $c_0 := c(4, T) \in (0, 1/2)$ be the critical RSW constant for aspect ratio $\rho = 4$ from Theorem~\ref{thm:all-scales-rsw}.
+
+\emph{(1) Continuity Bootstrap.}
+Fix $p \in (1/2, 1/2 + \delta_0)$ and let $L := L^*(p; \eta_0)$.
+Define $q^* \in [1/2, p]$ to be the supremum of all $q \in [1/2, p]$ such that for every $q' \in [1/2, q]$, every $r \in [r_*, L]$, every $\phi \in [0, 2\pi)$, and every $x \in \mathbb{C}$, the $\phi$-aligned $4r \times r$ rectangle $R = x + R_\phi(4r, r)$ satisfies
+\begin{equation}
+\label{eq:bootstrap-hyp}
+\frac{c_0}{2} \le \mathbb{P}_{q'}(H_B(R)) \le 1 - \frac{c_0}{2}
+\qquad \text{and} \qquad
+\frac{c_0}{2} \le \mathbb{P}_{q'}(H_W(R)) \le 1 - \frac{c_0}{2}.
+\end{equation}
+At $q' = 1/2$, Theorem~\ref{thm:all-scales-rsw} places all crossing probabilities in $[c_0, 1 - c_0]$.
+Because there are only finitely many distinct vertex-induced crossing events on scales $r \le L$ modulo $\Lambda$, the crossing probabilities in~\eqref{eq:bootstrap-hyp} are a finite family of polynomials in $q'$; hence~\eqref{eq:bootstrap-hyp} holds on a closed interval $[1/2, q^*]$ with $q^* > 1/2$.
+
+On $[1/2, q^*]$, \eqref{eq:bootstrap-hyp} and FKG gluing supply uniform two-color Euclidean RSW on $[r_*, L]$ for all $q' \in [1 - q^*, q^*]$ with an RSW function $c_{\mathrm{RSW}}(\cdot)$ depending only on $c_0/2$ and $T$ (independent of $p, q^*$, and $\eta_0$).
+Applying Lemma~\ref{lem:homog-arm-stability}(2) on $[1 - q^*, q^*]$ up to scale $L$ immediately yields~\eqref{eq:near-crit-arm-stability} for all $q' \in [1 - q^*, q^*]$ and $r_0(j, T) \le r < R \le L$, and in particular $\alpha_4^{(q')}(r_0, r) \le C_2(T)\alpha_4(r_0, r)$ for all $r \in [r_*, L]$, with $C_2(T)$ independent of $p, q^*$, and $\eta_0$.
+Furthermore, since $\alpha_4(r, L) \ge \alpha_5(r, L) \ge c_5(T)(r/L)^2$ by Proposition~\ref{prop:five-arm}, quasi-multiplicativity at $p = 1/2$ gives, for every $r \in [r_*, L]$,
+\begin{equation}
+\label{eq:r2-alpha4-monotone}
+r^2 \alpha_4(r_0, r) \le C_3(T) L^2 \alpha_4(r_0, L) \implies |q^* - 1/2|\, r^2 \alpha_4(r_0, r) \le 2 C_3(T) \eta_0.
+\end{equation}
+
+For any $q' \in [1/2, q^*]$ and any $4r \times r$ rectangle $R$ with $r \le L$, Russo's formula gives $\frac{d}{dq'}\mathbb{P}_{q'}(H_B(R)) = \sum_{v \in R^{(+d_{\max})}} \mathbb{P}_{q'}(v \text{ pivotal for } H_B(R))$ (including vertices within $d_{\max}$ outside $\partial R$, absorbed into the $d_v \le r_0$ boundary term).
+Splitting $v \in R^{(+d_{\max})}$ into interior sites ($d_v := \operatorname{dist}(v, \partial R) \ge r/10$, contributing $\le C r^2 \alpha_4^{(q')}(r_0, r)$), side-boundary sites ($d_v < r/10$ away from corners, contributing $\lesssim \sum_{d=1}^{r/10} r\,\alpha_4^{(q')}(r_0, d)(d/r)^2$), and corner sites (for a site at distances $d_1 \le d_2 < r/10$ from two adjacent sides, $\alpha_4^{(q')}(r_0, d_1)\alpha_{3}^{+,(q')}(d_1, d_2)\alpha_{2}^{+,(q')}(d_2, r) \lesssim (d_1^2 \alpha_4^{(q')}(r_0, d_1))/(d_2 r) \lesssim \alpha_4^{(q')}(r_0, d_2)(d_2/r)$ via Proposition~\ref{prop:five-arm} at $q'$, summing over $d_1 \le d_2$ to $\lesssim \sum_{d_2=1}^{r/10} d_2\,\alpha_4^{(q')}(r_0, d_2)(d_2/r)$) yields
+\begin{equation}
+\label{eq:russo-piv-bound}
+\left|\frac{d}{dq'}\mathbb{P}_{q'}(H_B(R))\right|
+\le C_1(T)\, r^2 \alpha_4^{(q')}(r_0, r)
+\end{equation}
+(using $d^2 \alpha_4^{(q')}(r_0, d) \lesssim r^2 \alpha_4^{(q')}(r_0, r)$ from Proposition~\ref{prop:five-arm} at $q'$).
+Integrating~\eqref{eq:russo-piv-bound} from $1/2$ to $q^*$ and using $\alpha_4^{(q')}(r_0, r) \le C_2(T)\alpha_4(r_0, r)$ together with~\eqref{eq:r2-alpha4-monotone} gives
+\[
+\big|\mathbb{P}_{q^*}(H_B(R)) - \mathbb{P}_{1/2}(H_B(R))\big|
+\le 2 C_1(T) C_2(T) C_3(T) \eta_0,
+\]
+and the same bound holds for $H_W(R)$.
+Choosing $\eta_0 := \frac{c_0}{8 C_1(T) C_2(T) C_3(T)} > 0$ forces every crossing probability at $q^*$ into $[\frac{3}{4} c_0, 1 - \frac{3}{4} c_0] \subset (\frac{c_0}{2}, 1 - \frac{c_0}{2})$.
+By continuity of the finite family of polynomials, if $q^* < p$ then~\eqref{eq:bootstrap-hyp} would extend strictly beyond $q^*$, a contradiction.
+Hence $q^* = p$, proving (1).
+
+\emph{(2) Exact exponent for $L_{\mathrm{drop}}(p; \tau)$.}
+Set $\tau_0 := c_0 / 2$ and fix $\tau \in (0, \tau_0]$.
+Since a $4r \times r$ crossing implies a $2r \times r$ crossing, part (1) (\eqref{eq:bootstrap-hyp} at $q^* = p$) immediately implies $L_{\mathrm{drop}}(p; \tau) \ge L^*(p; \eta_0) = |p - 1/2|^{-4/3 + o(1)}$.
+For the reverse bound, assume $p \in (1/2, 3/4]$ and let $N < L_{\mathrm{drop}}(p; \tau)$ be any scale below $L_{\mathrm{drop}}(p; \tau)$.
+For every $r_* \le r \le N$, $x \in \mathbb{C}$, $\phi \in [0, 2\pi)$, and $q' \in [1/2, p]$, monotonicity gives both $\mathbb{P}_{q'}(H_B(x + R_\phi(2r, r))) \ge \mathbb{P}_{1/2}(H_B(x + R_\phi(2r, r))) \ge c_0 > \tau$ and $\mathbb{P}_{q'}(H_W(x + R_\phi(2r, r))) \ge \mathbb{P}_p(H_W(x + R_\phi(2r, r))) \ge \tau$ (and symmetrically for $q' \in [1 - p, 1/2]$ by color duality); moreover, since a crossing of the $90^\circ$-rotated rectangle $R^\perp := x + R_{\phi+\pi/2}(2r, r)$ yields an opposite-direction crossing of $R := x + R_\phi(2r, r)$, planar duality also bounds both probabilities above by $1 - \tau$.
+By Harris--FKG staircase gluing, this supplies uniform two-color Euclidean RSW on $[r_*, N]$ for all $q' \in [1 - p, p]$ with an RSW function $c_{\mathrm{RSW}}(\cdot)$ depending only on $\tau$ and $T$.
+Applying Lemma~\ref{lem:homog-arm-stability}(1)--(2) at scale $N$ yields both $\int_{1/2}^p N^2 \alpha_4^{(q')}(r_0, N)\,dq' \le C_{\mathrm{int}}(\tau, T)$ and $\alpha_4^{(q')}(r_0, N) \ge c_{\mathrm{st}}(\tau, T)\alpha_4(r_0, N)$ uniformly in $q' \in [1/2, p]$.
+Substituting the lower bound into the integral gives $(p - 1/2) N^2 \alpha_4(r_0, N) \le C_{\mathrm{int}}(\tau, T)/c_{\mathrm{st}}(\tau, T)$.
+Since $\alpha_4(r_0, N) = N^{-5/4 + o(1)}$, this forces $N \le (p - 1/2)^{-4/3 + o(1)}$; taking the supremum over $N < L_{\mathrm{drop}}(p; \tau)$ proves (2).
+
+\emph{(3) One-sided bounds on $\xi_u, \theta, \chi$.}
+Write $L := L^*(p; \eta_0) = |p - 1/2|^{-4/3 + o(1)}$ and $\pi_1(L) := \alpha_1(r_0, L) = L^{-5/48 + o(1)}$.
+\begin{itemize}
+\item For $p < 1/2$ and any nonzero $u \in \Lambda$, choose $m_0 \in \mathbb{Z}_{\ge 1}$ with $m_0 |u| \asymp L$.
+By part (1) (near-critical RSW and~\eqref{eq:near-crit-arm-stability} at scale $L$) and the same FKG gluing as in Theorem~\ref{thm:critical-cluster-exponents}(1), $\mathbb{P}_p(v_0 \xleftrightarrow{B} v_0 + m_0 u) \ge c(T) \pi_1(L)^2 = L^{-5/24 + o(1)}$.
+By Harris--FKG, $\mathbb{P}_p(v_0 \xleftrightarrow{B} v_0 + k m_0 u) \ge \mathbb{P}_p(v_0 \xleftrightarrow{B} v_0 + m_0 u)^k$ for all $k \ge 1$, giving $\xi_u(p)^{-1} \le -\frac{1}{m_0 |u|}\log(c(T)\pi_1(L)^2) \lesssim \frac{\log L}{L}$ and hence $\xi_u(p) \ge L^{1 - o(1)} = |p - 1/2|^{-4/3 + o(1)}$.
+\item For $p > 1/2$, by~\eqref{eq:near-crit-arm-stability}, $\theta(p) \le \mathbb{P}_p(v_0 \xleftrightarrow{B} \partial B(v_0, L)) \asymp_T \pi_1(L) = L^{-5/48 + o(1)} = (p - 1/2)^{5/36 + o(1)}$.
+\item For $p < 1/2$, every cluster is a.s.\ finite (since $\theta(p) \le \theta(1/2) = 0$ by monotonicity and Proposition~\ref{prop:inf-vol-bessel}(1)), so by part (1) and the same FKG gluing as in Theorem~\ref{thm:critical-cluster-exponents}(1),
+\[
+\chi(p) \ge \sum_{w \in B(v_0, L)} \mathbb{P}_p(v_0 \xleftrightarrow{B} w)
+\gtrsim_T L^2 \pi_1(L)^2 = L^{43/24 + o(1)} = (1/2 - p)^{-43/18 + o(1)}. \qedhere
+\]
+\end{itemize}
+\end{proof}
+
+Finally, when $T$ is invariant under a dihedral point group $D_4$ or $D_6$ fixing a common center $z_c \in \mathbb{C}$, classical off-critical RSW holds verbatim on symmetry-aligned lattice-quantized scales, supplying the uniform exponential decay above the correlation scale needed for Kesten's full two-sided scaling relations.
+
+\begin{theorem}[Full two-sided $\nu, \beta, \gamma$ under $D_4$ or $D_6$ point-group symmetry]
+\label{thm:reflection-scaling}
+Suppose $T$ is a periodic planar triangulation invariant under a dihedral point group $D_4$ or $D_6$ fixing a common center $z_c \in \mathbb{C}$ (that is, reflections and a Euclidean rotation of order $4$ or $6$ fixing $z_c$).
+Then for every nonzero $u \in \Lambda$,
+\[
+\xi_u(p) = |p - 1/2|^{-4/3 + o(1)} \;\; (p \uparrow 1/2), \quad
+\theta(p) = (p - 1/2)^{5/36 + o(1)} \;\; (p \downarrow 1/2), \quad
+\chi(p) = (1/2 - p)^{-43/18 + o(1)} \;\; (p \uparrow 1/2).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $p < 1/2$ close to $1/2$.
+Translate and rotate coordinates so that the $D_4$ or $D_6$ fixed center is $z_c = 0$ and the reflection axes of $T$ through $0$ include $\mathbb{R}$ and $\zeta \mathbb{R}$, where $\zeta := i$ (for $D_4$, with $90^\circ$ rotation) or $\zeta := e^{i\pi/3}$ (for $D_6$, with $60^\circ$ rotation).
+Let $\Lambda_{\max}(T) := \{w \in \mathbb{C} : T + w = T\}$ be the maximal translation lattice of $T$.
+For any nonzero $v \in \Lambda \subset \Lambda_{\max}(T)$, either $v + \bar{v} \in \Lambda_{\max}(T) \cap \mathbb{R}$ is nonzero or $(\zeta v) + \overline{\zeta v}$ is; hence $L_0 := \min(\Lambda_{\max}(T) \cap \mathbb{R}_{>0}) > 0$ exists, and rotational invariance yields the symmetry-aligned sublattice $\Lambda_0 := L_0 \mathbb{Z} + L_0 \zeta \mathbb{Z} \subset \Lambda_{\max}(T)$.
+Set $M_0 := 4 L_0$, and quantize all box scales to multiples $n \in M_0 \mathbb{Z}_{\ge 1}$.
+
+For any $a, b \in M_0 \mathbb{Z}_{\ge 1}$, consider the closed parallelogram $\mathcal{R}_{a, b} := \{s + t\zeta : s \in [0, a],\, t \in [0, b]\}$ (and $\mathcal{R}_n := \mathcal{R}_{n, n}$).
+Because $a, b \in 4 L_0 \mathbb{Z}$, all four boundary lines of $\mathcal{R}_{a, b}$ (as well as all midlines and quarter-lines of $\mathcal{R}_n$, and all six sides of regular hexagons centered at points of $\Lambda_0$ with vertex radius $n/2$) are exact reflection axes of $T$, the center $\frac{n}{2}(1 + \zeta)$ of $\mathcal{R}_n$ lies in $\Lambda_0$ (an exact $D_4$ or $D_6$ fixed center of $T$), and every half-scale and full-scale shift lies in $\Lambda_0 \subset \Lambda_{\max}(T)$.
+Moreover, for any reflection axis $\ell$ of the straight-edge planar triangulation $T$ and any vertex $v \notin \ell$, every triangle $t$ incident to $v$ either lies wholly on the closed $v$-side of $\ell$ or is fixed by reflection across $\ell$ (in which case its barycenter $z_t$ and the midpoint of the edge crossing $\ell$ both lie on $\ell$); consequently, the barycentric dual cell $P_v$ never crosses $\ell$.
+Hence the trimmed barycentric dual cells $\{P_v \cap \mathcal{R}_{a, b} : v \in V(T) \cap \mathcal{R}_{a, b}\}$ form an exact planar cell decomposition of $\mathcal{R}_{a, b}$ depending only on $V(T) \cap \mathcal{R}_{a, b}$, with every interior dual vertex of degree $3$ and every boundary dual vertex of degree $\le 2$ inside $\mathcal{R}_{a, b}$.
+Defining $H_B(\mathcal{R}_{a, b})$ (resp.\ $V_W(\mathcal{R}_{a, b})$) as the existence of a connected union of black (resp.\ white) trimmed cells in $\mathcal{R}_{a, b}$ joining the left and right (resp.\ bottom and top) sides of $\mathcal{R}_{a, b}$, both exact planar duality $\{H_B(\mathcal{R}_{a, b})\}^c = V_W(\mathcal{R}_{a, b})$ and exact invariance under all $\Lambda_0$-translations, reflections, and $90^\circ$/$60^\circ$ rotations hold identically.
+In particular, $\mathbb{P}_q(H_B(\mathcal{R}_n)) = \mathbb{P}_q(V_B(\mathcal{R}_n))$ and $\mathbb{P}_q(H_W(\mathcal{R}_n)) = \mathbb{P}_q(V_W(\mathcal{R}_n))$ for every $q \in (0, 1)$ and $n \in M_0 \mathbb{Z}_{\ge 1}$, and classical Russo--Seymour--Welsh theory (\cite[Theorem~2]{Nolin2008}) holds verbatim on the quantized scales $n \in M_0 \mathbb{Z}_{\ge 1}$: there exists an increasing function $f_2 : (0, 1) \to (0, 1)$ with $f_2(1 - \delta) \to 1$ as $\delta \downarrow 0$ such that
+\[
+\mathbb{P}_q\big(H_W(\mathcal{R}_{2n, n})\big) \ge f_2\big(\mathbb{P}_q(H_W(\mathcal{R}_n))\big), \qquad
+\mathbb{P}_q\big(V_W(\mathcal{R}_{n, 2n})\big) \ge f_2\big(\mathbb{P}_q(V_W(\mathcal{R}_n))\big),
+\]
+and symmetrically for black crossings.
+
+Choose the lattice buffer $b_0 := M_0 \lceil 3 d_{\max} / M_0 \rceil \in M_0 \mathbb{Z}_{\ge 1}$ (so $\frac{\sqrt{3}}{2} b_0 > 2 d_{\max}$), and define the quantized symmetry correlation length
+\[
+L_{\mathrm{sym}}(p; \tau_1) := \inf\!\Big\{n \in M_0 \mathbb{Z},\, n \ge \max(r_*, 2 b_0) : \mathbb{P}_p\big(H_B(\mathcal{R}_n)\big) \le \tau_1\Big\}.
+\]
+As long as $n < L_{\mathrm{sym}}(p; \tau_1)$, off-critical RSW on the quantized scales $M_0 \mathbb{Z}$ together with staircase gluing (interpolating intermediate scales between consecutive multiples of $M_0$) yields uniform two-color Euclidean RSW in all orientations up to scale $n$; hence by the exact argument of Theorem~\ref{thm:continuity-bootstrap}(1)--(2), $L_{\mathrm{sym}}(p; \tau_1) = |p - 1/2|^{-4/3 + o(1)}$ for every sufficiently small $\tau_1 > 0$.
+
+Choose $\tau_1 > 0$ small enough that $1 - f_2(1 - \tau_1) \le 10^{-3}$, and set $N := L_{\mathrm{sym}}(p; \tau_1) \in M_0 \mathbb{Z} \cap [\max(r_*, 2b_0), \infty)$.
+Then $\mathbb{P}_p(H_B(\mathcal{R}_N)) = \mathbb{P}_p(V_B(\mathcal{R}_N)) \le \tau_1$, so exact planar duality gives $\mathbb{P}_p(V_W(\mathcal{R}_N)) = \mathbb{P}_p(H_W(\mathcal{R}_N)) \ge 1 - \tau_1$.
+Applying off-critical RSW for white crossings in both symmetry directions gives $\mathbb{P}_p(V_W(\mathcal{R}_{N, 2N})) = \mathbb{P}_p(H_W(\mathcal{R}_{2N, N})) \ge f_2(1 - \tau_1) \ge 1 - 10^{-3}$, and planar duality yields
+\[
+u(N) := \mathbb{P}_p\big(H_B(\mathcal{R}_{N, 2N})\big) = \mathbb{P}_p\big(V_B(\mathcal{R}_{2N, N})\big) \le 10^{-3} < 10^{-2}.
+\]
+Now let $n \in M_0 \mathbb{Z}$ satisfy $n \ge 2 b_0$, and consider any horizontal black crossing of $\mathcal{R}_{2n + b_0, 4n + 2 b_0}$.
+Such a crossing must horizontally cross both strips $S_1 := \{s \in [0, n],\, t \in [0, 4n + 2b_0]\}$ and $S_2 := \{s \in [n + b_0, 2n + b_0],\, t \in [0, 4n + 2b_0]\}$.
+In both the $D_4$ square and $D_6$ rhombus geometries, $S_1$ and $S_2$ are separated by perpendicular Euclidean distance at least $b_0 \sin(\pi/3) = \frac{\sqrt{3}}{2} b_0 > 2 d_{\max}$, so $H_B(S_1)$ and $H_B(S_2)$ depend on disjoint vertex sets and are independent.
+Cover the $t$-interval $[0, 4n + 2 b_0]$ by the four $\Lambda_0$-shifted length-$2n$ intervals $I_1 = [0, 2n]$, $I_2 = [n, 3n]$, $I_3 = [2n, 4n]$, $I_4 = [2n + 2b_0, 4n + 2b_0]$ and the three $\Lambda_0$-shifted length-$n$ overlap intervals $J_1 = [n, 2n] = I_1 \cap I_2$, $J_2 = [2n, 3n] = I_2 \cap I_3$, and $J_3 = [3n, 4n] \subset [2n + 2b_0, 4n] = I_3 \cap I_4$ (using $n \ge 2 b_0$).
+Every horizontal crossing of $S_1$ either stays inside $[0, n] \times I_j$ for some $j \in \{1, 2, 3, 4\}$ (a $\Lambda_0$-translate of $\mathcal{R}_{n, 2n}$, with probability $u(n)$) or crosses $[0, n] \times J_m$ vertically for some $m \in \{1, 2, 3\}$ (which implies a vertical crossing of the $\Lambda_0$-translate $[0, 2n] \times J_m$ of $\mathcal{R}_{2n, n}$, with probability $u(n)$), and identically for $S_2$.
+Hence $\mathbb{P}_p(H_B(S_1)) = \mathbb{P}_p(H_B(S_2)) \le 7 u(n)$, and independence gives the block-renormalization inequality (cf.~\cite[Lemma~37]{Nolin2008})
+\[
+u(2n + b_0) = \mathbb{P}_p\big(H_B(\mathcal{R}_{2n + b_0, 4n + 2 b_0})\big) \le 49\, u(n)^2 \le 100\, u(n)^2.
+\]
+Iterating along $n_k := 2^k(N + b_0) - b_0 \in M_0 \mathbb{Z}_{\ge 1}$ ($n_k \asymp 2^k N$) yields uniform exponential decay $u(n_k) \le 10^{-2}(1/10)^{2^k} \le 10^{-2} e^{-c n_k / N}$ in both symmetry directions above $N = |p - 1/2|^{-4/3 + o(1)}$.
+In particular, for any nonzero $u \in \Lambda$ and $m \ge 1$ with $m|u| \ge 10 N$, choosing $n_k \asymp m|u|$ and covering a symmetry-aligned annulus around $v_0$ separating $v_0$ from $v_0 + mu$ by four $\Lambda_0$-shifted copies of $\mathcal{R}_{n_k, 2n_k}$ and $\mathcal{R}_{2n_k, n_k}$ gives $\mathbb{P}_p(v_0 \xleftrightarrow{B} v_0 + mu) \le 4 u(n_k) \le e^{-c' m|u|/N}$, hence $\xi_u(p) \le N/c' = |p - 1/2|^{-4/3 + o(1)}$.
+Combined with Theorem~\ref{thm:full-arm-exponents} ($\xi_{\mathrm{arm}}(1) = 5/48$, $\xi_{\mathrm{arm}}(\sigma_4) = 5/4$) and Lemma~\ref{lem:homog-arm-stability} / Theorem~\ref{thm:continuity-bootstrap}(1)--(2) at scale $N = L_{\mathrm{sym}}(p; \tau_1)$, Kesten's scaling relations (\cite{Kesten1987}, \cite[Lemmas~37, 41--42, Corollary~39, and Section~7]{Nolin2008}) yield the matching upper bound $\chi(p) \le (1/2 - p)^{-43/18 + o(1)}$ and lower bound $\theta(p) \ge (p - 1/2)^{5/36 + o(1)}$ (for $\theta(p)$ at $p > 1/2$, since $n_{k+1} = 2n_k + b_0$ satisfies $n_k + n_{k+1} = 3n_k + b_0 < 4n_k$ for $n_k \ge 2b_0$, gluing overlapping $4n_k \times n_k$ parallelograms---each assembled by FKG from three $2n_k \times n_k$ and two $n_k \times n_k$ crossings with failure probability $\le 5 u(n_k)$---handles the $+b_0$ shift verbatim in~\cite[Corollary~39]{Nolin2008}).
+\end{proof}

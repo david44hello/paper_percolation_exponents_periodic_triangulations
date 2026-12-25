@@ -1,0 +1,313 @@
+\section{Nondegeneracy, Conformal Rigidity, Cardy's Formula, and the Canonical Microscopic Disk}\label{sec:nondegeneracy}
+
+Theorem~\ref{thm:bulk-transport} extracts a common microscopic subsequence $\varepsilon_k \downarrow 0$ and complex transport coefficients $a, b \in \mathbb{C}$ such that for every bulk patch and every real test function $f \in C_c^\infty(B(x, R), \mathbb{R})$ with $B(x, 6R)$ inside the patch,
+\begin{equation}\label{eq:bulk-recall}
+\max_{P : P \not\subset B(x, 4R)} \big|Q_P(f) - a V_P(f) - b \overline{V_P(f)}\big| \xrightarrow{\;\mathbb{P}\;} 0.
+\end{equation}
+In this section we prove quantitative nondegeneracy of $(a, b)$, deduce from the closing-star observable two distributional equations that rigidly determine an orientation-preserving real-linear conformal chart $M_\mu(z) = z + \mu \bar{z}$ ($|\mu| < 1$), establish Cardy's formula in Jordan domains, and localize all subsequential charts into an explicit purely microscopic disk around the canonical chart $z_0$.
+
+\subsection{Contour replacement, pairing limits, and modulated-wave nondegeneracy}\label{subsec:nondegeneracy}
+
+Fix a nonzero real-valued test function $f \in C_c^\infty(\mathbb{C}, \mathbb{R})$ and work in the full plane $T_\varepsilon$. Set
+\[
+R_\lambda(f) := Q_\lambda(f) - a V_\lambda(f) - b \overline{V_\lambda(f)}.
+\]
+For every label $\lambda = (L, C)$ corresponding to a genuine oriented rim $P$ (Lemma~\ref{lem:component-rims}), define the continuum contour integral
+\[
+Y_\lambda(f) = Y_P(f) := \oint_P f(z)\, dz;
+\]
+for an isolated open-edge component $\lambda$, set $Y_\lambda(f) := 0$. Write $\langle F, G \rangle_{\ell^2} := \sum_\lambda F_\lambda \overline{G_\lambda}$ and $\|F\|^2 := \sum_\lambda |F_\lambda|^2$ in the random label space $\ell^2(\{\lambda\})$ (reserving $\langle F, G \rangle = \mathbb{E}\langle F, G \rangle_{\ell^2}$ for the expectation inner product of Definition~\ref{def:periodic-triangulation}).
+
+\begin{lemma}[Spanning-wall bank extraction]\label{lem:spanning-wall-bank}
+Let $A(w, r, R) := B(w, R) \setminus \overline{B(w, r)}$ be a Euclidean annulus in $T_\varepsilon$ with $R - r > 6 d_{\max}\varepsilon$, and set $A''(w, r, R) := B(w, R - 2 d_{\max}\varepsilon) \setminus B(w, r + 2 d_{\max}\varepsilon)$.
+Call a simple path $\beta$ in the occupied dual graph $\mathcal{W} \subset \Gamma_\varepsilon$ a \emph{proper spanning wall strand across $A(w, r, R)$} if its two endpoint dual vertices (triangle barycenters) lie in $\overline{B(w, r)}$ and $\mathbb{C} \setminus B(w, R)$, respectively, while all its internal dual vertices lie in $A(w, r, R)$.
+Let $N$ be the number of proper spanning wall strands across $A(w, r, R)$. Then for every integer $k \ge 1$, the event $\{N \ge 2k\}$ implies the disjoint occurrence of $k$ vertex-disjoint black primal crossings of $A''(w, r, R)$.
+\end{lemma}
+
+\begin{proof}
+Since $\Gamma_\varepsilon$ is trivalent, $\mathcal{W}$ is a disjoint union of simple dual cycles, so the $N$ proper spanning wall strands $\beta_1, \dots, \beta_N$ are pairwise internal-dual-vertex-disjoint and dual-edge-disjoint, and are cyclically ordered around $A(w, r, R)$.
+Each strand $\beta_i$ separates a black primal bank path along one side from a white primal bank path along the other.
+In each open sector $S_i$ between consecutive strands $\beta_i$ and $\beta_{i+1}$ (indices modulo $N$), the two facing banks must have the same color---otherwise planar duality in the triangulated quadrilateral $S_i$ would force an occupied dual path from $\overline{B(w, r)}$ to $\mathbb{C} \setminus B(w, R)$ strictly inside $S_i$, contradicting consecutiveness.
+Thus the sector colors alternate around the annulus ($N$ is even), giving $N/2 \ge k$ black-faced sectors separated pairwise by intervening white-faced sectors.
+Every primal vertex $v \in V(T_\varepsilon) \cap (B(w, R - d_{\max}\varepsilon) \setminus B(w, r + d_{\max}\varepsilon))$ has its closed barycentric dual cell $P_v$ (radius $\le \frac{2}{3} d_{\max}\varepsilon$) contained entirely in $A(w, r, R)$, so $\operatorname{int}(P_v)$ lies in a single sector $S_m$.
+Taking one black bank path from each of $k$ distinct black-faced sectors and restricting it to its minimal crossing of $A''(w, r, R)$ (whose vertices all lie in $B(w, R - d_{\max}\varepsilon) \setminus B(w, r + d_{\max}\varepsilon)$) yields $k$ pairwise vertex-disjoint black primal crossings of $A''(w, r, R)$.
+\end{proof}
+
+\begin{lemma}[Contour replacement and wall-count moments]\label{lem:contour-replacement}
+For every $f \in C_c^\infty(\mathbb{C}, \mathbb{R})$ supported in a compact box $K_0$:
+\begin{enumerate}[label=(\roman*)]
+\item $\lim_{\varepsilon \downarrow 0} \mathbb{E}\sum_\lambda |Y_\lambda(f) - V_\lambda(f)|^2 = 0$;
+\item $\lim_{b \downarrow 0} \limsup_{\varepsilon \downarrow 0} \mathbb{E}\sum_{\operatorname{diam}(P) < b} |Y_P(f)|^2 = 0$;
+\item for every fixed $b > 0$, let $N_{\varepsilon, b}$ be the number of distinct dual walls $L$ possessing at least one rim $P$ with $\operatorname{diam}(P) \ge b$ and $P \cap K_0 \neq \emptyset$. Then $\sup_{\varepsilon \in (0, \varepsilon_0(b))} \mathbb{E}[N_{\varepsilon, b}^m] < \infty$ for every finite $m \ge 1$, and
+\begin{equation}\label{eq:Y-wall-bounds}
+\sum_{\operatorname{diam}(P) \ge b} |Y_P(f)| \le 2 M_f N_{\varepsilon, b}, \qquad
+\sum_{\operatorname{diam}(P) \ge b} |Y_P(f)|^2 \le 2 M_f^2 N_{\varepsilon, b},
+\end{equation}
+where $M_f := 2 \|\nabla f\|_\infty \operatorname{Area}(K_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:component-rims}(1), for each tagged triangle $t$ of a rim $P$ with right edge $e_t$ and barycenter $z_t$, we have $|f(z_t) d_{t, j} - \int_{e_t} f(z)\, dz| \le C_f \operatorname{diam}(t)^2 \le C_f d_{\max}^2 \varepsilon^2$. For an isolated open edge $e = t \cap u$, its two opposite directed edge integrals cancel, so $|V_\lambda(f)| = |f(z_t) - f(z_u)|\, |d_{t,e}| \le C_f d_{\max}^2 \varepsilon^2$. Thus $|Y_\lambda(f) - V_\lambda(f)| \le B_\lambda := C_f' \varepsilon^2 \#\{t \text{ tagged by } \lambda : t \cap \operatorname{supp}(f) \neq \emptyset\}$. Since each triangle of $T_\varepsilon$ has at most one tag and $T_\varepsilon$ has deterministic triangle density $O_T(\varepsilon^{-2})$, the total budget $S_\varepsilon := \sum_\lambda B_\lambda$ is \emph{deterministically} bounded by $C_{f, T} < \infty$.
+
+Let $M_\varepsilon := \max_\lambda B_\lambda$. For any fixed $b > 0$, tile a neighborhood of $\operatorname{supp}(f)$ by $O(s^{-2})$ squares of side $s \ll b$. Any rim of diameter $\ge b$ visiting a square $Q$ produces a monochromatic arm from $Q$ to distance $b/2$, which has probability $\le C(s/b)^{c_1}$ by \eqref{eq:one-arm-bound}, while the deterministic triangle budget in $Q$ is $O_{f, T}(s^2)$. Summing over all $O(s^{-2})$ squares gives $\mathbb{E}[\sum_{\operatorname{diam}(\lambda) \ge b} B_\lambda] \le C_{f, T} (s/b)^{c_1} \to 0$ as $s \downarrow 0$. Meanwhile, every label of diameter $< b$ meeting $\operatorname{supp}(f)$ lies inside a deterministic box of side $3b$, whose total budget is deterministically $O_{f, T}(b^2)$. Letting $\varepsilon \downarrow 0$, then $s \downarrow 0$, then $b \downarrow 0$ yields $M_\varepsilon \to 0$ in probability. Since $\sum_\lambda |Y_\lambda(f) - V_\lambda(f)|^2 \le M_\varepsilon S_\varepsilon \le C_{f, T} M_\varepsilon$ is deterministically bounded, bounded convergence gives (i).
+
+(ii)--(iii) By Green's theorem on the bounded interior $\operatorname{int}(P)$ of the simple polygon $P$, writing $\sigma_P := +1$ if $P$ is oriented counterclockwise around $\operatorname{int}(P)$ (bounded component $C$) and $\sigma_P := -1$ if $P$ is oriented clockwise (unbounded component $C$),
+\begin{equation}\label{eq:green-Y}
+Y_P(f) = \oint_P f(z)\, dz = 2i \sigma_P \iint_{\operatorname{int}(P)} \partial_{\bar{z}} f(z)\, dA(z),
+\end{equation}
+so $|Y_P(f)| \le 2 \|\nabla f\|_\infty \operatorname{Area}(\operatorname{int}(P) \cap K_0)$, and $Y_P(f) = 0$ whenever $P \cap K_0 = \emptyset$ (since $\iint_{\mathbb{C}} \partial_{\bar{z}} f\, dA = 0$ for $f \in C_c^\infty$). Moreover, for any fixed dual wall $L$, at most two of its rims $P$ can enclose a given generic point $z \in \mathbb{C}$: by Lemma~\ref{lem:component-rims}, the bounded components of $\Gamma \setminus L$ have pairwise disjoint interiors, and the unique unbounded component contributes at most one additional bounded interior.
+
+For any scale $t \ge C_0 \varepsilon$ (with $C_0 := 10 r_0(7, T) + 20 d_{\max}$) and any Euclidean annulus $A(w, r, 2r)$ with $r \asymp t$ ($r \ge C_0\varepsilon$), let $N$ be the number of proper spanning wall strands across $A(w, r, 2r)$. By Lemma~\ref{lem:spanning-wall-bank}, for every integer $k \ge 1$, $\{N \ge 2k\}$ implies the disjoint occurrence of $k$ vertex-disjoint black crossings of $A''(w, r, 2r) \supset B(w, 1.8 r) \setminus B(w, 1.2 r)$. By Theorem~\ref{thm:all-scales-rsw} (here and below, for any fixed ratio $\lambda > 1$, positive monochromatic circuit probability in $B(w, \lambda r) \setminus B(w, r)$ follows directly from Theorem~\ref{thm:all-scales-rsw} by gluing overlapping rectangles of width $\asymp (\lambda - 1)r$ via Harris--FKG), the probability of a white circuit in $A''(w, r, 2r)$ surrounding $B(w, 1.2 r)$ (which blocks all black crossings of $A''(w, r, 2r)$) is at least $\delta = \delta(T) > 0$ uniformly in $r \ge C_0 \varepsilon$, so the Reimer--BK inequality (Theorem~\ref{thm:reimer}) yields the exponential tail
+\begin{equation}\label{eq:wall-exp-tail}
+\mathbb{P}(N \ge 2k) \le (1 - \delta)^k \qquad \forall\, k \ge 1.
+\end{equation}
+For $t < C_0 \varepsilon$, the total number of walls meeting a ball of radius $3t$ is deterministically $O_T(1)$. Covering a neighborhood of $z$ by finitely many fixed-ratio annuli of scale $t$ and using 2-per-wall area multiplicity shows that the expected number of rims of diameter in $[t, 2t)$ enclosing a generic point $z$ is uniformly bounded by $C(T)$ (independent of $t$ and $\varepsilon$). Since $|Y_P(f)| \le C_f t^2$ when $\operatorname{diam}(P) \in [t, 2t)$,
+\[
+\mathbb{E}\sum_{t \le \operatorname{diam}(P) < 2t} |Y_P(f)|^2 \le C_f t^2 \iint_{K_0} \mathbb{E}\!\left[\sum_{t \le \operatorname{diam}(P) < 2t} \mathbf{1}_{\operatorname{int}(P)}(z)\right] dA(z) \le C_f' t^2.
+\]
+Summing over dyadic scales $t = 2^{-m} b$ proves (ii). For (iii), cover $K_0$ by finitely many balls of radius $b/8$; every wall with a rim of diameter $\ge b$ meeting $K_0$ spans one of the corresponding fixed-ratio annuli $A(w_j, b/8, b/4)$, so \eqref{eq:wall-exp-tail} gives $\sup_{\varepsilon < \varepsilon_0(b)} \mathbb{E}[N_{\varepsilon, b}^m] < \infty$ for all $m \ge 1$. Since $Y_P(f) = 0$ whenever $P \cap K_0 = \emptyset$, applying 2-per-wall area multiplicity to $\sum_{\operatorname{diam}(P) \ge b,\, P \cap K_0 \neq \emptyset} \operatorname{Area}(\operatorname{int}(P) \cap K_0) \le 2 \operatorname{Area}(K_0) N_{\varepsilon, b}$ and using $|Y_P(f)| \le M_f$ individually yields \eqref{eq:Y-wall-bounds}.
+\end{proof}
+
+\begin{lemma}[Averaged pairing limits]\label{lem:pairing-limit}
+Along the subsequence of Theorem~\ref{thm:bulk-transport}, for every $f \in C_c^\infty(\mathbb{C}, \mathbb{R})$,
+\begin{equation}\label{eq:pairing-limits}
+\mathbb{E}\sum_\lambda R_\lambda(f) \overline{V_\lambda(f)} \xrightarrow{\;\varepsilon \downarrow 0\;} 0, \qquad
+\mathbb{E}\sum_\lambda R_\lambda(f) V_\lambda(f) \xrightarrow{\;\varepsilon \downarrow 0\;} 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $A_\varepsilon := \|R(f)\|_{\ell^2}$. By Proposition~\ref{prop:inf-vol-bessel}, $\sup_\varepsilon \|A_\varepsilon\|_{L^2(\mathbb{P})} \le C_{f, T} < \infty$. Fix $b > 0$ and partition $f = \sum_{j=1}^J f_j$ smoothly so each $f_j$ is supported in a disk $B(x_j, b/10)$. Every rim $P$ with $\operatorname{diam}(P) \ge b$ and $Y_P(f_j) \neq 0$ exits $B(x_j, 4b/10)$, so \eqref{eq:bulk-recall} yields $\delta_{\varepsilon, b} := \max_{\operatorname{diam}(P) \ge b,\, P \cap K_0 \neq \emptyset} |R_P(f)| \to 0$ in probability as $\varepsilon \downarrow 0$. By \eqref{eq:Y-wall-bounds},
+\[
+\left|\sum_{\operatorname{diam}(P) \ge b} R_P(f) \overline{Y_P(f)}\right| \le \delta_{\varepsilon, b} \sum_{\operatorname{diam}(P) \ge b} |Y_P(f)| \le 2 M_f \delta_{\varepsilon, b} N_{\varepsilon, b} \xrightarrow{\;\mathbb{P}\;} 0,
+\]
+and the same bound holds with $Y_P(f)$ unconjugated. Putting $B_{\varepsilon, b} := (\sum_{\operatorname{diam}(P) \ge b} |Y_P(f)|^2)^{1/2}$, Lemma~\ref{lem:contour-replacement}(iii) gives $\sup_\varepsilon \|B_{\varepsilon, b}\|_{L^4(\mathbb{P})} < \infty$. By Cauchy--Schwarz in $\lambda$ and H\"older's inequality with exponents $(2, 4)$ in probability ($p = 4/3 > 1$),
+\[
+\left\|\sum_{\operatorname{diam}(P) \ge b} R_P(f) \overline{Y_P(f)}\right\|_{L^{4/3}(\mathbb{P})} \le \|A_\varepsilon B_{\varepsilon, b}\|_{L^{4/3}(\mathbb{P})} \le \|A_\varepsilon\|_{L^2} \|B_{\varepsilon, b}\|_{L^4} \le C_{b, f, T},
+\]
+and identically with $Y_P(f)$ unconjugated. Hence both macroscopic sums are uniformly integrable and converge to $0$ in $L^1(\mathbb{P})$ as $\varepsilon \downarrow 0$. Finally, Cauchy--Schwarz gives
+\[
+\mathbb{E}\sum_\lambda |R_\lambda(f)|\, |V_\lambda(f) - Y_\lambda(f)| \le (\mathbb{E}\|R(f)\|^2)^{1/2} (\mathbb{E}\|V(f) - Y(f)\|^2)^{1/2} \xrightarrow{\;\varepsilon \downarrow 0\;} 0
+\]
+by Lemma~\ref{lem:contour-replacement}(i), and
+\[
+\mathbb{E}\sum_{\operatorname{diam}(P) < b} |R_P(f)|\, |Y_P(f)| \le (\mathbb{E}\|R(f)\|^2)^{1/2} \Big(\mathbb{E}\sum_{\operatorname{diam}(P) < b} |Y_P(f)|^2\Big)^{1/2},
+\]
+which vanishes as $\varepsilon \downarrow 0$ followed by $b \downarrow 0$ by Lemma~\ref{lem:contour-replacement}(ii). Combining the three pieces proves \eqref{eq:pairing-limits}.
+\end{proof}
+
+\begin{proposition}[Quantitative anisotropic nondegeneracy]\label{prop:nondegeneracy}
+The transport coefficients $(a, b)$ of Theorem~\ref{thm:bulk-transport} satisfy
+\begin{equation}\label{eq:nondegeneracy-quant}
+1 - 2\operatorname{Re} a - 2|b| \ge \frac{\sqrt{A_p} - \sqrt{A_q}}{\sqrt{A_p} + \sqrt{A_q}} > 0,
+\end{equation}
+where $A_p, A_q$ are the microscopic triangle-energy densities of \eqref{eq:Ap-Aq-Apq} (satisfying $A_p - A_q = \sqrt{3}$).
+\end{proposition}
+
+\begin{proof}
+Since $U_\lambda(f) = V_\lambda(f) - Q_\lambda(f)$, we have the pointwise identity
+\[
+|U_\lambda(f)|^2 - |Q_\lambda(f)|^2 = |V_\lambda(f)|^2 - 2\operatorname{Re}\big(Q_\lambda(f) \overline{V_\lambda(f)}\big).
+\]
+By Proposition~\ref{prop:inf-vol-bessel} and Lemma~\ref{lem:triangle-area}, for every $f \in C_c^\infty(\mathbb{C}, \mathbb{R})$,
+\[
+\mathbb{E}\sum_\lambda \big(|U_\lambda(f)|^2 - |Q_\lambda(f)|^2\big) = \sqrt{3} \sum_{t \in F(T_\varepsilon)} f(z_t)^2 \operatorname{Area}(t) \xrightarrow{\;\varepsilon \downarrow 0\;} \sqrt{3} \int_{\mathbb{C}} f(z)^2\, dA(z).
+\]
+Substituting $Q_\lambda(f) = a V_\lambda(f) + b \overline{V_\lambda(f)} + R_\lambda(f)$ and applying Lemma~\ref{lem:pairing-limit} gives
+\begin{equation}\label{eq:energy-aniso}
+\sqrt{3} \int_{\mathbb{C}} f^2\, dA = \lim_{\varepsilon \downarrow 0} \left[(1 - 2\operatorname{Re} a)\,\mathbb{E}\|V(f)\|^2 - 2\operatorname{Re}\!\left(b\, \mathbb{E}\sum_\lambda \overline{V_\lambda(f)}^2\right)\right].
+\end{equation}
+
+Now fix an even real cutoff $\psi \in C_c^\infty(\mathbb{C}, \mathbb{R})$ ($\psi(-z) = \psi(z)$) supported in a compact box $K_0$ with $\int_{\mathbb{C}} \psi^2\, dA = 2$, an angle $\theta \in [0, 2\pi)$, and a wavenumber $k = |k| e^{i\theta}$ with $|k| \ge 1$. Consider the modulated real test function
+\[
+f_k(z) := \psi(z) \cos(k \cdot z), \qquad k \cdot z := \operatorname{Re}(\bar{k} z) = \frac{1}{2}(\bar{k} z + k \bar{z}).
+\]
+As $|k| \to \infty$, $\int_{\mathbb{C}} f_k^2\, dA = \frac{1}{2}\int_{\mathbb{C}} \psi^2\, dA + o(1) = 1 + o(1)$. Because $\partial_{\bar{z}}(\cos(k \cdot z)) = -\frac{k}{2}\sin(k \cdot z)$ and $Y_P(f_k) = 0$ identically whenever $P \cap K_0 = \emptyset$ (as noted below~\eqref{eq:green-Y}), Green's theorem \eqref{eq:green-Y} decomposes $Y_P(f_k) = L_P(k) + E_P(k)$ for every rim $P$ upon setting $L_P(k) := 0$ and $E_P(k) := 0$ whenever $P \cap K_0 = \emptyset$, and for rims with $P \cap K_0 \neq \emptyset$:
+\begin{equation}\label{eq:Y-fk-split}
+L_P(k) := -i \sigma_P |k| e^{i\theta} \iint_{\operatorname{int}(P)} \psi(z)\sin(k \cdot z)\, dA, \qquad
+E_P(k) := 2i \sigma_P \iint_{\operatorname{int}(P)} (\partial_{\bar{z}} \psi(z)) \cos(k \cdot z)\, dA.
+\end{equation}
+(Notice also that by evenness of $\psi$, both integrals vanish identically whenever $K_0 \subset \operatorname{int}(P)$.)
+Because $\sigma_P \in \{+1, -1\}$ and $\iint_{\operatorname{int}(P)} \psi(z)\sin(k \cdot z)\, dA$ are real, $\overline{L_P(k)}^2 = (i \sigma_P e^{-i\theta})^2 |L_P(k)|^2 = -e^{-2i\theta} |L_P(k)|^2$ identically for every rim $P$.
+
+We prove that $\lim_{|k| \to \infty} \limsup_{\varepsilon \downarrow 0} \mathbb{E}\sum_P |E_P(k)|^2 = 0$. Fix any small $b > 0$. By definition, only rims with $P \cap K_0 \neq \emptyset$ contribute. On rims with $\operatorname{diam}(P) < b$ and $P \cap K_0 \neq \emptyset$, we have $|E_P(k)| \le 2\|\nabla \psi\|_\infty \operatorname{Area}(\operatorname{int}(P) \cap K_0)$ independently of $k$, so the dyadic sum in Lemma~\ref{lem:contour-replacement}(ii) gives $\limsup_{\varepsilon \downarrow 0} \mathbb{E}\sum_{\operatorname{diam}(P) < b,\, P \cap K_0 \neq \emptyset} |E_P(k)|^2 \le C_\psi b^2$ uniformly in $k$. On rims with $\operatorname{diam}(P) \ge b$ and $P \cap K_0 \neq \emptyset$, use the exact identity
+\[
+(\partial_{\bar{z}}\psi)\cos(k \cdot z) = \frac{2}{k}\,\partial_{\bar{z}}\big((\partial_{\bar{z}}\psi)\sin(k \cdot z)\big) - \frac{2}{k}(\partial_{\bar{z}}^2 \psi)\sin(k \cdot z)
+\]
+and apply Green's theorem \eqref{eq:green-Y} backwards to the first term:
+\[
+E_P(k) = \frac{2}{k}\, Y_P\big((\partial_{\bar{z}}\psi)\sin(k \cdot z)\big) - \frac{4i \sigma_P}{k} \iint_{\operatorname{int}(P)} (\partial_{\bar{z}}^2 \psi(z))\sin(k \cdot z)\, dA.
+\]
+For the first term, splitting the complex function $(\partial_{\bar{z}}\psi)\sin(k\cdot z)$ into real and imaginary parts and applying Lemma~\ref{lem:contour-replacement}(i) and Proposition~\ref{prop:inf-vol-bessel} gives $\limsup_{\varepsilon \downarrow 0} \mathbb{E}\sum_P |Y_P((\partial_{\bar{z}}\psi)\sin(k\cdot z))|^2 \le C_{\psi, T}$ uniformly in $k$. For the second term, since $\big|\iint_{\operatorname{int}(P)} (\partial_{\bar{z}}^2 \psi)\sin(k \cdot z)\, dA\big| \le \|\partial_{\bar{z}}^2 \psi\|_\infty \operatorname{Area}(\operatorname{int}(P) \cap K_0)$, 2-per-wall area multiplicity on rims with $\operatorname{diam}(P) \ge b$ and $P \cap K_0 \neq \emptyset$ together with Lemma~\ref{lem:contour-replacement}(iii) gives $\limsup_{\varepsilon \downarrow 0} \mathbb{E}\sum_{\operatorname{diam}(P) \ge b,\, P \cap K_0 \neq \emptyset} \big|\iint_{\operatorname{int}(P)} (\partial_{\bar{z}}^2 \psi)\sin(k \cdot z)\, dA\big|^2 \le C_{\psi, b, T}$ uniformly in $k$. Hence
+\[
+\limsup_{\varepsilon \downarrow 0} \mathbb{E}\sum_P |E_P(k)|^2 \le C_\psi b^2 + \frac{C'_{\psi, b, T}}{|k|^2}.
+\]
+Letting $|k| \to \infty$ first and then $b \downarrow 0$ gives $\lim_{|k|\to\infty}\limsup_{\varepsilon\downarrow 0} \mathbb{E}\|E(k)\|^2 = 0$.
+
+By Lemma~\ref{lem:contour-replacement}(i), $\|V(f_k) - Y(f_k)\|_{L^2} \to 0$ as $\varepsilon \downarrow 0$ for each fixed $k$, while $\|V(f_k)\|_{L^2}$ is bounded uniformly in $k$ and $\varepsilon$ via Proposition~\ref{prop:inf-vol-bessel}: explicitly, by the triangle inequality in $L^2(\mathbb{P}; \ell^2)$ for $V = U + Q$,
+\[
+\limsup_{\varepsilon \downarrow 0} \mathbb{E}\|V(f_k)\|^2 \le \lim_{\varepsilon \downarrow 0} \Big(\big(\mathbb{E}\|U(f_k)\|^2\big)^{1/2} + \big(\mathbb{E}\|Q(f_k)\|^2\big)^{1/2}\Big)^2 = \big(\sqrt{A_p} + \sqrt{A_q}\big)^2 \int_{\mathbb{C}} f_k^2\, dA.
+\]
+Consequently, $\limsup_{\varepsilon \downarrow 0} \big|\mathbb{E}\sum_\lambda \overline{V_\lambda(f_k)}^2 + e^{-2i\theta} \mathbb{E}\|V(f_k)\|^2\big| \to 0$ as $|k| \to \infty$. Substituting into \eqref{eq:energy-aniso} and choosing $\theta$ so that $b e^{-2i\theta} = -|b|$ gives, for every fixed $k$,
+\[
+\sqrt{3}\int_{\mathbb{C}} f_k^2\, dA = (1 - 2\operatorname{Re} a - 2|b|)\,\mathbb{E}\|V(f_k)\|^2 + \delta(\varepsilon, k),
+\]
+where $\lim_{|k|\to\infty}\limsup_{\varepsilon\downarrow 0} |\delta(\varepsilon, k)| = 0$.
+In particular, since $\lim_{|k|\to\infty}\sqrt{3}\int f_k^2\, dA = \sqrt{3} > 0$, we must have $1 - 2\operatorname{Re} a - 2|b| > 0$ (otherwise taking $\limsup_{\varepsilon\downarrow 0}$ and then $|k| \to \infty$ would yield $\sqrt{3} \le 0$).
+Taking $\limsup_{\varepsilon\downarrow 0}$ and then $\limsup_{|k|\to\infty}$ therefore yields
+\[
+\sqrt{3} \le (1 - 2\operatorname{Re} a - 2|b|)\,\big(\sqrt{A_p} + \sqrt{A_q}\big)^2.
+\]
+Since $A_p - A_q = \sqrt{3} > 0$, dividing by $(\sqrt{A_p} + \sqrt{A_q})^2$ proves \eqref{eq:nondegeneracy-quant}.
+\end{proof}
+
+\subsection{Closing-star observable, two limiting equations, and Cardy's formula}\label{subsec:observable-cardy}
+
+We now pass from bulk transport to Cardy's crossing formula in a uniquely determined linear chart along the subsequence of Theorem~\ref{thm:bulk-transport}. On the deterministic periodic triangulation $T_\varepsilon$, approximating a polygonal Jordan domain requires no random geometry.
+
+\begin{lemma}[Deterministic polygonal disk approximation]\label{lem:det-polygonal-disk}
+Let $D \subset \mathbb{C}$ be a bounded polygonal Jordan domain with distinct boundary marks $a, b, c, d \in \partial D$ in counterclockwise order. For every sufficiently small $\varepsilon > 0$, there exists a deterministic finite simple primal cycle $\Gamma_\varepsilon$ of $T_\varepsilon$ with counterclockwise marked vertices $v_0^\varepsilon, v_b^\varepsilon, v_1^\varepsilon, v_2^\varepsilon \in \Gamma_\varepsilon$ approximating $(a, b, c, d)$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item the parameterized closed polygonal curve $\Gamma_\varepsilon$ converges uniformly in order (in Fr\'echet distance) to $\partial D$ with $(v_0^\varepsilon, v_b^\varepsilon, v_1^\varepsilon, v_2^\varepsilon) \to (a, b, c, d)$ as $\varepsilon \downarrow 0$;
+\item the finite triangulated disk $D_\varepsilon$ bounded by $\Gamma_\varepsilon$ agrees identically with $T_\varepsilon$ on every compact subset $K \subset D$ for all sufficiently small $\varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Traverse $\partial D$ once in positive order, recording the cyclic sequence of triangles of $T_\varepsilon$ crossed along $\partial D$ and choosing one vertex of each shared primal edge crossed between consecutive triangles (so consecutive vertices lie on a common triangle and are therefore adjacent in $T_\varepsilon$, deleting immediate repeats). This produces a closed primal walk $\tilde{\Gamma}_\varepsilon$ within Hausdorff distance $2 d_{\max}\varepsilon$ of $\partial D$ with winding number $+1$ about a fixed interior point $z_0 \in D$. Iteratively deleting simple return loops decomposes $\tilde{\Gamma}_\varepsilon$ into simple cycles whose winding numbers sum to $+1$; retain one simple cycle $\Gamma_\varepsilon$ with positive winding about $z_0$, inheriting the cyclic parameter order of its vertices along $\partial D$. Every excised parameter interval has endpoints within $O(\varepsilon)$ in $\mathbb{C}$, so by injectivity of the Jordan boundary $\partial D$ its parameter length tends to $0$ (it cannot approach a full turn, which would confine $\Gamma_\varepsilon$ to a shrinking neighborhood of one boundary point and give zero winding about $z_0$). Picking $v_0^\varepsilon, v_b^\varepsilon, v_1^\varepsilon, v_2^\varepsilon$ at the nearest retained parameters to $a, b, c, d$ yields (i) and (ii).
+\end{proof}
+
+Fix a polygonal Jordan domain $D$ with marks $a, b, c, d$ and its deterministic discrete disks $(D_\varepsilon; v_0^\varepsilon, v_b^\varepsilon, v_1^\varepsilon, v_2^\varepsilon)$ from Lemma~\ref{lem:det-polygonal-disk}. Keeping the three marks $v_0^\varepsilon, v_1^\varepsilon, v_2^\varepsilon$ approximating $a, c, d$ (indices modulo $3$), complete $D_\varepsilon$ to a finite simple spherical triangulation $T_\varepsilon^{\mathrm{sph}}$ by adding three exterior vertices $s_0, s_1, s_2$ where $s_i$ is fanned to every vertex on the inclusive counterclockwise boundary arc $v_i^\varepsilon v_{i+1}^\varepsilon$, adding the three junction triangles $s_{i-1} s_i v_i^\varepsilon$, and closing the exterior with the single \emph{closing triangle} $t^* = (s_0, s_1, s_2)$. Give all vertices of $T_\varepsilon^{\mathrm{sph}}$ (both in $D_\varepsilon$ and $s_0, s_1, s_2$) independent fair colors.
+
+At the dual star $t^*$, let $n_i$ be an interior point on the dual spoke crossing the exterior edge $s_{i-1} s_i$, and assign $w_i := \omega^i$ ($i = 0, 1, 2$, running opposite to the positive cyclic order around $t^*$). For any interior point $m$ of a dual edge of $T_\varepsilon^{\mathrm{sph}}$, define
+\begin{equation}\label{eq:observable-def}
+F^\varepsilon_m := 4 \sum_{i=0}^2 w_i K(m, n_i) = 4 \mathbb{E}_{\mathrm{sph}}\!\left[w^* H_{\lambda^*}(m)\right],
+\end{equation}
+where $K(m, n_i) = \langle H(m), H(n_i) \rangle$ is the two-defect kernel of Lemma~\ref{lem:two-defect}, and on the right-hand side $w^* := w_i$ and $\lambda^* := (L^*, C^*)$ whenever $t^*$ is visited by a dual wall $L^*$ whose missing spoke is $n_i$ (entering component $C^*$), and $w^* := 0$ when $t^*$ is monochromatic. (The second equality holds because any wall avoiding $t^*$ places $n_0, n_1, n_2$ in a single component, killed by $\sum_{i=0}^2 w_i = 0$.) Since $F^\varepsilon_m$ is constant along each open dual edge, we also write $F^\varepsilon_e$ for a primal edge $e$.
+
+\begin{lemma}[Convex-triangle values and crossing coefficient]\label{lem:closing-star}
+For every dual probe $m$ of $T_\varepsilon^{\mathrm{sph}}$, $F^\varepsilon_m$ lies in the closed equilateral triangle $\triangle(w_0, w_1, w_2)$. For every fan edge $e = s_i u$ with $u$ on the boundary arc $v_i^\varepsilon v_{i+1}^\varepsilon$, $F^\varepsilon_e$ lies on the closed side $[w_i, w_{i+1}]$. Moreover, for $i = 0$ and $u = v_b^\varepsilon$, writing $F^\varepsilon_{s_0 v_b^\varepsilon} = (1 - \alpha_\varepsilon) w_0 + \alpha_\varepsilon w_1$, the coefficient $\alpha_\varepsilon \in [0, 1]$ equals the exact probability of a black vertex crossing in $D_\varepsilon$ between the boundary arcs $v_0^\varepsilon v_b^\varepsilon$ and $v_1^\varepsilon v_2^\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:two-defect}, $K(m, n_i)$ is the expected number of circuits in the uniform two-defect subgraph with defects at $m$ and $n_i$. Starting from the uniform two-defect ensemble with odd degree at $t^*$ and $m$ and toggling the spoke segment from $t^*$ to $n_i$, configurations with degree $1$ at $t^*$ have circuit count independent of $i$ (canceled by $\sum_i w_i = 0$). Configurations with degree $3$ at $t^*$ occur with exact probability $1/4$ (by toggling a fixed defect path to the even-subgraph ensemble, where the four even patterns at $t^*$ are equiprobable), and toggling to $n_i$ creates an extra circuit precisely when $n_i$ is the exterior partner of $m$. Multiplying by $4$ therefore expresses $F^\varepsilon_m$ as the conditional expectation of the partner label $w_i$ given degree $3$ at $t^*$, proving $F^\varepsilon_m \in \triangle(w_0, w_1, w_2)$.
+
+For a fan probe $e = s_i u$, split $s_i$ into two exterior vertices $s_i^-, s_i^+$ fanned to the subarcs $v_i^\varepsilon u$ and $u v_{i+1}^\varepsilon$, add the triangle $(s_i^-, s_i^+, u)$, and remove $t^*$. The degree-3-at-$t^*$ two-defect ensemble with oddness at $e$ is in exact bijection with even disagreement subgraphs of the augmented disk whose four exterior boundary edges between the four exterior vertices are all occupied (the three forced switches at $t^*$ plus the split edge $s_i^- s_i^+$). Fixing alternating colors on the four exterior vertices (black on $v_0^\varepsilon v_b^\varepsilon$ and $v_1^\varepsilon v_2^\varepsilon$, white on $v_b^\varepsilon v_1^\varepsilon$ and $v_2^\varepsilon v_0^\varepsilon$ when $i=0, u=v_b^\varepsilon$) recovers uniform i.i.d.\ fair colors on all vertices of $D_\varepsilon$. By planarity, the noncrossing pairing of the four boundary switches pairs $e$ either with $n_i$ or with $n_{i+1}$, proving $F^\varepsilon_e \in [w_i, w_{i+1}]$; and for $i = 0, u = v_b^\varepsilon$, pairing $e$ with $n_1$ occurs if and only if the two black exterior fans are joined by a black vertex path in $D_\varepsilon$ from $v_0^\varepsilon v_b^\varepsilon$ to $v_1^\varepsilon v_2^\varepsilon$.
+\end{proof}
+
+\begin{lemma}[Equicontinuity and uniform compactness of $F^\varepsilon$]\label{lem:probe-compactness}
+Along a further subsequence of Theorem~\ref{thm:bulk-transport}, $F^\varepsilon$ converges uniformly on every compact subset of $\overline{D} \setminus \{a, c, d\}$ to a continuous function $F : \overline{D} \setminus \{a, c, d\} \to \triangle(w_0, w_1, w_2)$ mapping each open boundary arc $(a, c), (c, d), (d, a)$ into the corresponding closed side $[w_0, w_1], [w_1, w_2], [w_2, w_0]$.
+\end{lemma}
+
+\begin{proof}
+Identify each original edge $e$ of $D_\varepsilon$ with its midpoint $m_e$, and each fan edge $s_i u$ with its boundary attachment $u \in \Gamma_\varepsilon$. Fix any compact subset $K \subset \overline{D} \setminus \{a, c, d\}$. Since $\partial D$ is a simple closed curve and the three closed boundary arcs $[a, c], [c, d], [d, a]$ meet only at $\{a, c, d\}$, compactness of $K$ yields $\rho = \rho_K > 0$ such that every point $z \in K$ lies at Euclidean distance at least $4\rho$ from at least two of the three closed boundary arcs $[a, c], [c, d], [d, a]$. Because $D$ is a fixed bounded polygonal Jordan domain, its interior path metric on $K$ is bi-Lipschitz equivalent to Euclidean distance (with a constant $C_D \ge 2$ depending only on $D$), so for $s \ll \rho / C_D$ any two admissible probes $m, m'$ within Euclidean distance $s$ of $z \in K$ are joined inside $D_\varepsilon$ by a curve contained in $B(m, C_D s)$. By \eqref{eq:observable-def}, if $H_{\lambda^*}(m) \neq H_{\lambda^*}(m')$, then the selected rim $P^*$ of $\lambda^*$ must separate $m$ from $m'$ inside $D_\varepsilon$ and therefore intersect $B(m, C_D s)$. Since $P^*$ uses the exterior edge $s_{i-1} s_i$ and joins two distinct boundary arcs of $\Gamma_\varepsilon$ through original vertices of $D_\varepsilon$, at least one of its two boundary attachments lies on an arc at distance $\ge 4\rho - o(1) > 2\rho$ from $z$, forcing a monochromatic vertex path in $D_\varepsilon$ from $B(m, C_D s)$ to $\partial B(m, \rho)$. By \eqref{eq:one-arm-bound}, for all sufficiently small $\varepsilon$,
+\[
+|F^\varepsilon_m - F^\varepsilon_{m'}| \le 4 \mathbb{P}\big(\text{monochromatic arm from } B(m, C_D s) \text{ to } \partial B(m, \rho)\big) \le C'_D (s / \rho)^{c_1}.
+\]
+Thus $\{F^\varepsilon\}$ is uniformly bounded and asymptotically equicontinuous on every compact $K \subset \overline{D} \setminus \{a, c, d\}$. By Arzel\`a--Ascoli and diagonal extraction, along a subsequence $F^\varepsilon$ converges uniformly on every compact subset of $\overline{D} \setminus \{a, c, d\}$ to a continuous limit $F$, which inherits the triangle and boundary-side inclusions from Lemma~\ref{lem:closing-star}.
+\end{proof}
+
+\begin{proposition}[Two limiting equations and conformal rigidity]\label{prop:two-equations}
+Let $(a, b)$ be the transport coefficients of Theorem~\ref{thm:bulk-transport}, and let $F$ be any subsequential limit from Lemma~\ref{lem:probe-compactness}. Then:
+\begin{enumerate}[label=(\roman*)]
+\item for every real $f \in C_c^\infty(D, \mathbb{R})$, $F$ satisfies the two distributional equations
+\begin{equation}\label{eq:two-equations}
+\iint_D F\, df \wedge \big((1 - a)\, dz - b\, d\bar{z}\big) = 0, \qquad
+\iint_D F\, df \wedge \big(\bar{b}\, dz + \bar{a}\, d\bar{z}\big) = 0;
+\end{equation}
+\item $a \in (-\infty, 0]$, $a^2 - a = |b|^2$, and the Beltrami coefficient $\mu := -b / (1 - a)$ satisfies $|\mu| < 1$ together with the exact dilatation identity and sharp microscopic bound
+\begin{equation}\label{eq:dilatation-identity}
+\frac{1 - |\mu|}{1 + |\mu|} = 1 - 2a - 2|b| \ge \frac{\sqrt{A_p} - \sqrt{A_q}}{\sqrt{A_p} + \sqrt{A_q}}
+\qquad \Longleftrightarrow \qquad
+|\mu| \le \sqrt{\frac{A_q}{A_p}} < 1;
+\end{equation}
+\item in the orientation-preserving real-linear chart $w = M_\mu(z) := z + \mu \bar{z}$, the pushforward $F \circ M_\mu^{-1}$ is holomorphic on $M_\mu(D)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Fix $f \in C_c^\infty(D, \mathbb{R})$. By Proposition~\ref{prop:finite-orthogonality} applied to the finite spherical triangulation $T_\varepsilon^{\mathrm{sph}}$, every interior triangle $t \subset D_\varepsilon$ (distinct from $t^*$) satisfies $\langle Z_t, Z_{t^*} \rangle = 0$, which by \eqref{eq:observable-def} is equivalent to the exact microscopic identity
+\begin{equation}\label{eq:exact-triangle-sum}
+\sum_{j=0}^2 \omega^j F^\varepsilon_{m_j(t)} = 0 \qquad \forall\, t \in F(D_\varepsilon).
+\end{equation}
+Weighting \eqref{eq:exact-triangle-sum} by $f(z_t) p_t$ and summing over $t \in F(D_\varepsilon)$ yields $4 \mathbb{E}_{\mathrm{sph}}[w^* U_{\lambda^*}(f)] = 0$; weighting \eqref{eq:exact-triangle-sum} by $f(z_t) \overline{q_t}$ and summing over $t \in F(D_\varepsilon)$ (recalling $\overline{Q_\lambda(f)} = \sum f(z_t) \overline{q_t} \omega^j$ for real $f$) yields $4 \mathbb{E}_{\mathrm{sph}}[w^* \overline{Q_{\lambda^*}(f)}] = 0$.
+
+For $\varepsilon$ sufficiently small, $\operatorname{supp}(f)$ lies strictly inside a compact bulk patch $K \subset D$ where $T_\varepsilon^{\mathrm{sph}}$ agrees identically with $T_\varepsilon$ and carries the coupled i.i.d.\ fair site colors. Any non-isolated selected rim $P^*$ of $\lambda^*$ uses the exterior edge $s_{i-1} s_i$ and therefore exits every fixed collar of $\operatorname{supp}(f)$, while an isolated open-edge component $\lambda^*$ tags only exterior triangles outside $\operatorname{supp}(f)$. Splitting $f$ into finitely many smooth functions supported on small disks and applying Theorem~\ref{thm:bulk-transport} to $T_\varepsilon^{\mathrm{sph}}$ shows that $R_{\lambda^*}(f) = Q_{\lambda^*}(f) - a V_{\lambda^*}(f) - b \overline{V_{\lambda^*}(f)} \to 0$ in probability. Moreover, $|w^* R_{\lambda^*}(f)| \le \|R(f)\|_{\ell^2}$, which is bounded in $L^2(\mathbb{P})$ uniformly in $\varepsilon$ by Corollary~\ref{cor:finite-bessel}; hence $\mathbb{E}_{\mathrm{sph}}[w^* R_{\lambda^*}(f)] \to 0$ and $\mathbb{E}_{\mathrm{sph}}[w^* \overline{R_{\lambda^*}(f)}] \to 0$. Substituting $U = (1 - a) V - b \overline{V} - R$ and $\overline{Q} = \bar{b} V + \bar{a} \overline{V} + \overline{R}$ into the two exact identities yields
+\begin{equation}\label{eq:pre-limit-two}
+\mathbb{E}_{\mathrm{sph}}\!\left[w^*\big((1 - a) V_{\lambda^*}(f) - b \overline{V_{\lambda^*}(f)}\big)\right] \to 0, \qquad
+\mathbb{E}_{\mathrm{sph}}\!\left[w^*\big(\bar{b} V_{\lambda^*}(f) + \bar{a} \overline{V_{\lambda^*}(f)}\big)\right] \to 0.
+\end{equation}
+
+Now expand $4 \mathbb{E}_{\mathrm{sph}}[w^* V_{\lambda^*}(f)] = \sum_{t} f(z_t) \sum_{j=0}^2 d_{t, j} F^\varepsilon_{m_j(t)}$ (and its conjugate-displacement twin $4 \mathbb{E}_{\mathrm{sph}}[w^* \overline{V_{\lambda^*}(f)}] = \sum_t f(z_t) \sum_{j=0}^2 \overline{d_{t, j}} F^\varepsilon_{m_j(t)}$). Grouping the two adjacent triangles $t, t'$ sharing each interior primal edge $e = t \cap t'$ (whose clockwise side vectors are opposite, $d_{t', e} = -d_{t, e}$) gives
+\[
+4 \mathbb{E}_{\mathrm{sph}}\!\left[w^* V_{\lambda^*}(f)\right] = \sum_e F^\varepsilon_e \big(f(z_t) - f(z_{t'})\big) d_{t, e}.
+\]
+Because $T_\varepsilon$ is deterministic with $|d_{t, e}| \le d_{\max}\varepsilon$ and $|f(z_t) - f(z_{t'})| \le C_f \varepsilon$, the total variation of the discrete complex measure $\mu_\varepsilon := \sum_e (f(z_t) - f(z_{t'})) d_{t, e} \delta_{m_e}$ is deterministically bounded by $C_{f, T} < \infty$. For any $G \in C^\infty(D)$, midpoint integration around each clockwise triangle boundary $\partial t$ gives
+\[
+\mu_\varepsilon(G) = \sum_t f(z_t) \sum_{j=0}^2 G(m_j(t)) d_{t, j} = -\sum_t f(z_t) \iint_t dG \wedge dz + O_{f, G, T}(\varepsilon) \xrightarrow{\;\varepsilon \downarrow 0\;} -\iint_D f\, dG \wedge dz = \iint_D G\, df \wedge dz,
+\]
+using $\sum_{t \subset \operatorname{supp}(f)} \operatorname{diam}(t)^3 = O_T(\varepsilon)$ and Stokes' theorem. By uniform convergence $F^\varepsilon \to F$ on $\operatorname{supp}(f)$ (Lemma~\ref{lem:probe-compactness}) and uniform boundedness of $|\mu_\varepsilon|$, we obtain
+\[
+4 \mathbb{E}_{\mathrm{sph}}\!\left[w^* V_{\lambda^*}(f)\right] \xrightarrow{\;\varepsilon \downarrow 0\;} \iint_D F\, df \wedge dz,
+\qquad
+4 \mathbb{E}_{\mathrm{sph}}\!\left[w^* \overline{V_{\lambda^*}(f)}\right] \xrightarrow{\;\varepsilon \downarrow 0\;} \iint_D F\, df \wedge d\bar{z}.
+\]
+Substituting these two limits into \eqref{eq:pre-limit-two} proves \eqref{eq:two-equations}.
+
+(ii)--(iii) Suppose for contradiction that the two 1-forms $(1 - a)\, dz - b\, d\bar{z}$ and $\bar{b}\, dz + \bar{a}\, d\bar{z}$ were linearly independent, i.e.\ $\bar{a}(1 - a) + |b|^2 \neq 0$. Then \eqref{eq:two-equations} would force $\iint_D F\, df \wedge dz = 0$ and $\iint_D F\, df \wedge d\bar{z} = 0$ for every $f \in C_c^\infty(D, \mathbb{R})$, hence $\partial_{\bar{z}} F = \partial_z F = 0$ distributionally on $D$, making $F$ constant on $D$. By continuity up to the three open boundary arcs (Lemma~\ref{lem:probe-compactness}), that constant would lie in $[w_0, w_1] \cap [w_1, w_2] \cap [w_2, w_0] = \emptyset$, a contradiction.
+
+Therefore $(1 - a)\bar{a} + |b|^2 = 0$. Taking imaginary parts gives $\operatorname{Im} a = 0$, so $a \in \mathbb{R}$ and $a^2 - a = |b|^2 \ge 0$, which leaves only $a \le 0$ or $a \ge 1$. Proposition~\ref{prop:nondegeneracy} gives $1 - 2a - 2|b| > 0$, excluding $a \ge 1$ and forcing $a \le 0$. Defining $\mu := -b / (1 - a)$, we have
+\[
+|\mu|^2 = \frac{|b|^2}{(1 - a)^2} = \frac{a(a - 1)}{(1 - a)^2} = \frac{-a}{1 - a} < 1,
+\]
+so $-a = \frac{|\mu|^2}{1 - |\mu|^2}$, $1 - a = \frac{1}{1 - |\mu|^2}$, and $|b| = \frac{|\mu|}{1 - |\mu|^2}$. Direct substitution yields
+\[
+1 - 2a - 2|b| = \frac{1 - 2|\mu| + |\mu|^2}{1 - |\mu|^2} = \frac{1 - |\mu|}{1 + |\mu|}.
+\]
+Combining this identity with \eqref{eq:nondegeneracy-quant} gives $\frac{1 - |\mu|}{1 + |\mu|} \ge \frac{\sqrt{A_p} - \sqrt{A_q}}{\sqrt{A_p} + \sqrt{A_q}}$, which is equivalent to $|\mu| \le \sqrt{A_q / A_p} < 1$, proving \eqref{eq:dilatation-identity}. Finally, $(1 - a)\, dz - b\, d\bar{z} = (1 - a)(dz + \mu\, d\bar{z}) = (1 - a)\, dw$ with $1 - a \ge 1 > 0$, so the first equation in \eqref{eq:two-equations} reads $\iint_{M_\mu(D)} (F \circ M_\mu^{-1})\, d\tilde{f} \wedge dw = 0$ for all $\tilde{f} \in C_c^\infty(M_\mu(D), \mathbb{R})$. By Weyl's lemma (local mollification of the distributional Cauchy--Riemann equation $\partial_{\bar{w}}(F \circ M_\mu^{-1}) = 0$), $F \circ M_\mu^{-1}$ is holomorphic on $M_\mu(D)$.
+\end{proof}
+
+\begin{remark}[Sharpness of the universal dilatation bound]\label{rem:sharp-dilatation}
+The bound $|\mu| \le \sqrt{A_q/A_p}$ in \eqref{eq:dilatation-identity} is attained with equality on every affinely sheared equilateral triangular lattice $T = M_\nu(\mathcal{T})$ ($|\nu| < 1$). Indeed, on the equilateral lattice $\mathcal{T}$ one has $q_t \equiv 0$, so $A_p(\mathcal{T}) = \sqrt{3}$ and $A_q(\mathcal{T}) = A_{pq}(\mathcal{T}) = 0$; under $M_\nu(z) = z + \nu \bar{z}$, normalizing by the Jacobian determinant $1 - |\nu|^2$ in \eqref{eq:Ap-mu}--\eqref{eq:Aq-mu} gives $A_p(T) = \frac{\sqrt{3}}{1 - |\nu|^2}$ and $A_q(T) = \frac{\sqrt{3}|\nu|^2}{1 - |\nu|^2}$ (preserving $A_p(T) - A_q(T) = \sqrt{3}$), so $\sqrt{A_q(T)/A_p(T)} = |\nu|$, while the inverse conformal chart restoring $\mathcal{T}$ (up to the positive scalar $1 - |\nu|^2$, since $M_{-\nu}(M_\nu(z)) = (1 - |\nu|^2)z$) is $M_{-\nu}(z) = z - \nu \bar{z}$ with Beltrami coefficient $|\mu| = |\nu|$.
+\end{remark}
+
+\begin{lemma}[Boundary uniqueness]\label{lem:boundary-uniqueness}
+Let $G : \mathbb{D} \to \mathbb{D}$ be a non-constant holomorphic map, and let $(\zeta_0, \zeta_1, \zeta_2)$ and $(\eta_0, \eta_1, \eta_2)$ be positively ordered triples of distinct points on $\partial \mathbb{D}$. Suppose $G$ extends continuously to each open boundary arc $(\zeta_i, \zeta_{i+1})$ and maps $(\zeta_i, \zeta_{i+1})$ into the corresponding closed arc $[\eta_i, \eta_{i+1}]$. Then $G$ extends continuously to $\overline{\mathbb{D}}$ with $G(\zeta_i) = \eta_i$, and is a conformal bijection of $\mathbb{D}$.
+\end{lemma}
+
+\begin{proof}
+By Schwarz reflection across $\partial \mathbb{D}$, $G$ extends holomorphically across each open arc $(\zeta_i, \zeta_{i+1})$, where $|G| = 1$. On $\mathbb{D}$ near each point of $(\zeta_i, \zeta_{i+1})$, $u = \log|G|$ is harmonic, negative in $\mathbb{D}$, and $0$ on the arc, so the Hopf boundary lemma and Cauchy--Riemann equations give $\frac{d}{dt} \arg G(e^{it}) = \frac{\partial}{\partial r} \log|G(r e^{it})|\big|_{r=1} > 0$. Because the image arc $[\eta_i, \eta_{i+1}]$ is proper, a continuous real lift of $\arg G(e^{it})$ is strictly increasing and bounded on each open arc, so $G(e^{it})$ has finite one-sided limits $L_i^-, L_i^+$ as $e^{it} \to \zeta_i$ from below and above.
+
+Rotate a mark $\zeta_i$ to $1$ and write $L^\pm$ for the two one-sided limits of $g(e^{it}) := G(e^{it})$ at $t = 0$. Passing $R \uparrow 1$ in Cauchy's formula on $|z| = R$ via dominated convergence yields $G(r) = \frac{1}{2\pi} \int_{-\pi}^{\pi} \frac{g(e^{it})}{1 - r e^{-it}}\, dt$ for $r \in (0, 1)$. For any fixed small $\alpha > 0$, $\int_0^\alpha (1 - r e^{-it})^{-1}\, dt = -i \log\frac{1}{1-r} + O_\alpha(1)$ and $\int_{-\alpha}^0 (1 - r e^{-it})^{-1}\, dt = i \log\frac{1}{1-r} + O_\alpha(1)$, while $|1 - r e^{-it}|^{-1} \le C/(1 - r + |t|)$. Splitting the integral near $t = 0$ yields
+\[
+G(r) = \frac{L^+ - L^-}{2\pi i} \log\frac{1}{1 - r} + o\!\left(\log\frac{1}{1 - r}\right) \qquad (r \uparrow 1).
+\]
+Since $|G(r)| \le 1$, we must have $L^+ = L^- \in [\eta_{i-1}, \eta_i] \cap [\eta_i, \eta_{i+1}] = \{\eta_i\}$. Thus $g$ extends continuously to $\partial\mathbb{D}$ with $g(\zeta_i) = \eta_i$. Representing $\operatorname{Re} G$ and $\operatorname{Im} G$ as Poisson integrals of their continuous boundary values shows that $G$ extends continuously to $\overline{\mathbb{D}}$. Since $\arg g(e^{it})$ increases strictly around $\partial\mathbb{D}$ with total winding $+1$, the argument principle implies that every $w \in \mathbb{D}$ has a unique preimage in $\mathbb{D}$; hence $G$ is a conformal bijection.
+\end{proof}
+
+\begin{theorem}[Cardy's formula in the linear chart $M_\mu$]\label{thm:cardy-chart}
+Along the common microscopic subsequence $\varepsilon_k \downarrow 0$ of Theorem~\ref{thm:bulk-transport}, let $\mu := -b / (1 - a) \in \mathbb{D}$ be the Beltrami coefficient of Proposition~\ref{prop:two-equations} and $M_\mu(z) := z + \mu \bar{z}$. Then for every bounded Jordan domain $D \subset \mathbb{C}$ with four distinct counterclockwise boundary prime ends $a, b, c, d$, let $\mathcal{C}_{\varepsilon_k}(D; a, b, c, d)$ denote the event that $T_{\varepsilon_k}$ contains a black primal path $(v_0, v_1, \dots, v_m)$ whose polygonal curve contains a connected subarc in $\overline{D}$ joining a point of $ab$ to a point of $cd$ (equivalently, internal vertices $v_1, \dots, v_{m-1} \in \overline{D}$ with closed initial and terminal edges $v_0 v_1$, $v_{m-1} v_m$ meeting $ab$ and $cd$ respectively, while $v_0, v_m$ may lie outside $\overline{D}$). Then $\mathbb{P}_{1/2}(\mathcal{C}_{\varepsilon_k}(D; a, b, c, d))$ converges to Cardy's conformal invariant $F_{\mathrm{Cardy}}(M_\mu(D); M_\mu(a), M_\mu(b), M_\mu(c), M_\mu(d))$.
+(The identical limit holds for the barycentric dual-tile crossing event that $\bigcup_{v \text{ black}} (P_v \cap \overline{D})$ has a connected component intersecting both $ab$ and $cd$, where $P_v$ denotes the closed barycentric dual tile of vertex $v \in V(T_{\varepsilon_k})$ bounded by the dual edges of $\Gamma_{\varepsilon_k}$ surrounding $v$.)
+\end{theorem}
+
+\begin{proof}
+First let $D$ be a polygonal Jordan domain with marks $a, b, c, d$, and let $F$ be any subsequential limit of Lemma~\ref{lem:probe-compactness} along a further subsequence of $\{\varepsilon_k\}$. By Proposition~\ref{prop:two-equations}(iii), $F \circ M_\mu^{-1}$ is non-constant and holomorphic on $M_\mu(D)$, hence maps $M_\mu(D)$ into the open equilateral triangle $\operatorname{int}(\triangle(w_0, w_1, w_2))$. Composing with Riemann maps from $\mathbb{D}$ onto $M_\mu(D)$ and from $\operatorname{int}(\triangle(w_0, w_1, w_2))$ onto $\mathbb{D}$ (which extend homeomorphically to the closed boundaries by Carath\'eodory's theorem) and applying Lemma~\ref{lem:boundary-uniqueness} uniquely identifies $F \circ M_\mu^{-1}$ as the conformal map from $M_\mu(D)$ onto $\operatorname{int}(\triangle(w_0, w_1, w_2))$ sending $(M_\mu(a), M_\mu(c), M_\mu(d))$ to $(w_0, w_1, w_2)$. By the Schwarz--Christoffel formula, the coefficient of $w_1$ in $F(b) \in [w_0, w_1]$ is exactly $F_{\mathrm{Cardy}}(M_\mu(D); M_\mu(a), M_\mu(b), M_\mu(c), M_\mu(d))$. Since every further subsequence yields the same limit, Lemma~\ref{lem:closing-star} gives convergence of the discrete-disk crossing probability on $D_{\varepsilon_k}$ along the full subsequence $\{\varepsilon_k\}$.
+
+Now let $D \subset \mathbb{C}$ be an arbitrary bounded Jordan domain with marks $a, b, c, d$. Choose an orientation-preserving plane Jordan--Schoenflies homeomorphism $\Phi : \mathbb{R}^2 \to \mathbb{R}^2$ mapping $\overline{D}$ onto $[0, 1]^2$ with $\Phi(ab) = \{0\} \times [0, 1]$ and $\Phi(cd) = \{1\} \times [0, 1]$. For any fixed $\delta \in (0, 1/8)$, define the harder and easier rectangles $R_\delta^- := [-\delta, 1 + \delta] \times [\delta, 1 - \delta]$ and $R_\delta^+ := [\delta, 1 - \delta] \times [-\delta, 1 + \delta]$. Approximate the Jordan domains $\Phi^{-1}(R_\delta^-)$ and $\Phi^{-1}(R_\delta^+)$ by deterministic marked polygonal Jordan domains $P_\delta^-$ and $P_\delta^+$ within uniform distance much smaller than the coordinate margins of $\delta$, and form their deterministic discrete disks $D_{\varepsilon_k}(P_\delta^\pm)$ via Lemma~\ref{lem:det-polygonal-disk}.
+
+By uniform continuity of $\Phi$ and $\Phi^{-1}$ on compact sets, for all sufficiently small $\varepsilon_k$ (at fixed $\delta$):
+\begin{itemize}
+\item any black primal vertex crossing $(u_0, \dots, u_r)$ of $D_{\varepsilon_k}(P_\delta^-)$ has its entire polygonal curve $\gamma$ contained in $\Phi^{-1}([-\frac{3}{2}\delta, 1+\frac{3}{2}\delta] \times [\frac{1}{2}\delta, 1-\frac{1}{2}\delta])$, starting in $\{x < 0\}$ and ending in $\{x > 1\}$ without meeting $bc \cup da$. Taking $t_2$ to be the first hit of $cd$ along $\gamma$ and $t_1 < t_2$ the last hit of $ab$ before $t_2$, the subarc $\gamma([t_1, t_2])$ lies wholly in $\overline{D}$ and joins $ab$ to $cd$, so the minimal subpath covering $\gamma([t_1, t_2])$ witnesses $\mathcal{C}_{\varepsilon_k}(D; a, b, c, d)$;
+\item conversely, if $\mathcal{C}_{\varepsilon_k}(D; a, b, c, d)$ occurs via a minimal black primal path $(v_0, \dots, v_m)$ covering a connected subarc $\sigma \subset \overline{D}$ from $ab$ to $cd$, then every edge of $(v_0, \dots, v_m)$ lies within $d_{\max}\varepsilon_k$ of $\overline{D} = \Phi^{-1}([0, 1]^2)$ and hence avoids the top and bottom boundary arcs of $\partial D_{\varepsilon_k}(P_\delta^+)$, while $\sigma$ begins strictly left of its left boundary arc and ends strictly right of its right boundary arc. Because $\partial D_{\varepsilon_k}(P_\delta^+)$ is a primal simple cycle of the straight-edge planar triangulation $T_{\varepsilon_k}$, every crossing of $\partial D_{\varepsilon_k}(P_\delta^+)$ by $(v_0, \dots, v_m)$ occurs at a primal vertex on its left or right boundary arc, so taking the subpath between its last visit to the left boundary arc before its first visit to the right boundary arc yields a black primal vertex crossing of $D_{\varepsilon_k}(P_\delta^+)$.
+\end{itemize}
+(The identical inner/outer sandwich holds for the barycentric dual-tile crossing event since every dual cell $P_v$ has diameter at most $\frac{4}{3} d_{\max}\varepsilon_k$.)
+Therefore, for every fixed $\delta \in (0, 1/8)$,
+\[
+F_{\mathrm{Cardy}}\big(M_\mu(P_\delta^-)\big)
+\le \liminf_{k \to \infty} \mathbb{P}_{1/2}\big(\mathcal{C}_{\varepsilon_k}(D; a, b, c, d)\big)
+\le \limsup_{k \to \infty} \mathbb{P}_{1/2}\big(\mathcal{C}_{\varepsilon_k}(D; a, b, c, d)\big)
+\le F_{\mathrm{Cardy}}\big(M_\mu(P_\delta^+)\big).
+\]
+Since $M_\mu(P_\delta^\pm)$ converges in ordered boundary parameterization (Fr\'echet distance) to $M_\mu(D)$ as $\delta \downarrow 0$, Rad\'o's convergence theorem~\cite{Rado1923} implies that $F_{\mathrm{Cardy}}(M_\mu(P_\delta^\pm)) \to F_{\mathrm{Cardy}}(M_\mu(D); M_\mu(a), M_\mu(b), M_\mu(c), M_\mu(d))$ as $\delta \downarrow 0$, completing the proof.
+\end{proof}
